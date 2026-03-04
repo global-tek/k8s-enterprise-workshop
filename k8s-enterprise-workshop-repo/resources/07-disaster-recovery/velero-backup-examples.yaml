@@ -1,0 +1,134 @@
+---
+# Full cluster backup
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: full-cluster-backup
+  namespace: velero
+spec:
+  includedNamespaces:
+  - '*'
+  excludedNamespaces:
+  - kube-system
+  - kube-public
+  - kube-node-lease
+  includedResources:
+  - '*'
+  includeClusterResources: true
+  storageLocation: default
+  volumeSnapshotLocations:
+  - default
+  ttl: 720h  # 30 days
+
+---
+# Namespace-specific backup
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: sample-app-backup
+  namespace: velero
+spec:
+  includedNamespaces:
+  - sample-app
+  includedResources:
+  - deployments
+  - services
+  - configmaps
+  - secrets
+  - persistentvolumeclaims
+  storageLocation: default
+  ttl: 168h  # 7 days
+
+---
+# Scheduled backup
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: daily-backup
+  namespace: velero
+spec:
+  schedule: "0 2 * * *"  # 2 AM daily
+  template:
+    includedNamespaces:
+    - '*'
+    excludedNamespaces:
+    - kube-system
+    - kube-public
+    storageLocation: default
+    ttl: 720h
+
+---
+# Backup with hooks (pre/post backup commands)
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: database-backup
+  namespace: velero
+spec:
+  includedNamespaces:
+  - database
+  hooks:
+    resources:
+    - name: postgresql-backup-hook
+      includedNamespaces:
+      - database
+      labelSelector:
+        matchLabels:
+          app: postgresql
+      pre:
+      - exec:
+          container: postgres
+          command:
+          - /bin/bash
+          - -c
+          - PGPASSWORD=$POSTGRES_PASSWORD pg_dump -U postgres -d mydb > /tmp/backup.sql
+          timeout: 5m
+      post:
+      - exec:
+          container: postgres
+          command:
+          - /bin/bash
+          - -c
+          - rm /tmp/backup.sql
+
+---
+# Restore example
+apiVersion: velero.io/v1
+kind: Restore
+metadata:
+  name: sample-app-restore
+  namespace: velero
+spec:
+  backupName: sample-app-backup
+  includedNamespaces:
+  - sample-app
+  restorePVs: true
+  preserveNodePorts: true
+
+---
+# Backup StorageLocation
+apiVersion: velero.io/v1
+kind: BackupStorageLocation
+metadata:
+  name: aws-backup
+  namespace: velero
+spec:
+  provider: aws
+  objectStorage:
+    bucket: velero-backups
+    prefix: production
+  config:
+    region: us-east-1
+  accessMode: ReadWrite
+
+---
+# VolumeSnapshotLocation
+apiVersion: velero.io/v1
+kind: VolumeSnapshotLocation
+metadata:
+  name: aws-snapshots
+  namespace: velero
+spec:
+  provider: aws
+  config:
+    region: us-east-1

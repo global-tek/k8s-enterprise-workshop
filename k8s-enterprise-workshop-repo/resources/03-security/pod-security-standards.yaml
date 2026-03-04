@@ -1,0 +1,72 @@
+---
+# Namespace with restricted PSS enforcement
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: prod-apps
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+
+---
+# Namespace with baseline PSS
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev-apps
+  labels:
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+
+---
+# Compliant Pod for restricted policy
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secure-pod
+  namespace: prod-apps
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    fsGroup: 2000
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+  - name: app
+    image: nginx:1.25-alpine
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 1000
+      capabilities:
+        drop:
+        - ALL
+    volumeMounts:
+    - name: cache
+      mountPath: /var/cache/nginx
+    - name: run
+      mountPath: /var/run
+  volumes:
+  - name: cache
+    emptyDir: {}
+  - name: run
+    emptyDir: {}
+
+---
+# Non-compliant Pod example (for testing)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: insecure-pod
+  namespace: dev-apps
+spec:
+  containers:
+  - name: app
+    image: nginx:1.25-alpine
+    securityContext:
+      privileged: true
+      runAsUser: 0

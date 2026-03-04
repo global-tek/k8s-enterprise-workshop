@@ -1,0 +1,93 @@
+---
+# Vault authentication for Kubernetes
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: vault-auth
+  namespace: sample-app
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: vault-auth-delegator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:auth-delegator
+subjects:
+- kind: ServiceAccount
+  name: vault-auth
+  namespace: sample-app
+
+---
+# Pod using Vault Agent Injector
+apiVersion: v1
+kind: Pod
+metadata:
+  name: vault-injector-example
+  namespace: sample-app
+  annotations:
+    vault.hashicorp.com/agent-inject: "true"
+    vault.hashicorp.com/role: "sample-app"
+    vault.hashicorp.com/agent-inject-secret-db-creds: "database/creds/sample-app"
+    vault.hashicorp.com/agent-inject-template-db-creds: |
+      {{- with secret "database/creds/sample-app" -}}
+      export DB_USERNAME="{{ .Data.username }}"
+      export DB_PASSWORD="{{ .Data.password }}"
+      {{- end }}
+spec:
+  serviceAccountName: vault-auth
+  containers:
+  - name: app
+    image: nginx:1.25-alpine
+    command: ["/bin/sh", "-c"]
+    args:
+    - |
+      source /vault/secrets/db-creds
+      echo "DB_USERNAME: $DB_USERNAME"
+      nginx -g 'daemon off;'
+
+---
+# VaultAuth CR for external-secrets-operator
+apiVersion: external-secrets.io/v1beta1
+kind: SecretStore
+metadata:
+  name: vault-backend
+  namespace: sample-app
+spec:
+  provider:
+    vault:
+      server: "https://vault.vault:8200"
+      path: "secret"
+      version: "v2"
+      auth:
+        kubernetes:
+          mountPath: "kubernetes"
+          role: "sample-app"
+          serviceAccountRef:
+            name: "vault-auth"
+
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: database-credentials
+  namespace: sample-app
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: vault-backend
+    kind: SecretStore
+  target:
+    name: db-credentials
+    creationPolicy: Owner
+  data:
+  - secretKey: username
+    remoteRef:
+      key: database/sample-app
+      property: username
+  - secretKey: password
+    remoteRef:
+      key: database/sample-app
+      property: password

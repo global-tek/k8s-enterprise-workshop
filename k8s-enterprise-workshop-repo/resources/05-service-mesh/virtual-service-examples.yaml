@@ -1,0 +1,146 @@
+---
+# Basic Virtual Service
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: sample-app
+  namespace: sample-app
+spec:
+  hosts:
+  - sample-app
+  http:
+  - route:
+    - destination:
+        host: sample-app
+        subset: v1
+      weight: 90
+    - destination:
+        host: sample-app
+        subset: v2
+      weight: 10
+
+---
+# Traffic mirroring
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: sample-app-mirror
+  namespace: sample-app
+spec:
+  hosts:
+  - sample-app
+  http:
+  - route:
+    - destination:
+        host: sample-app
+        subset: v1
+      weight: 100
+    mirror:
+      host: sample-app
+      subset: v2
+    mirrorPercentage:
+      value: 100
+
+---
+# Retry and timeout
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: sample-app-resilience
+  namespace: sample-app
+spec:
+  hosts:
+  - sample-app
+  http:
+  - route:
+    - destination:
+        host: sample-app
+    timeout: 10s
+    retries:
+      attempts: 3
+      perTryTimeout: 2s
+      retryOn: 5xx,reset,connect-failure,retriable-4xx
+
+---
+# Circuit breaking
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: sample-app
+  namespace: sample-app
+spec:
+  host: sample-app
+  trafficPolicy:
+    connectionPool:
+      tcp:
+        maxConnections: 100
+      http:
+        http1MaxPendingRequests: 50
+        http2MaxRequests: 100
+        maxRequestsPerConnection: 2
+    outlierDetection:
+      consecutiveErrors: 5
+      interval: 30s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 50
+      minHealthPercent: 40
+  subsets:
+  - name: v1
+    labels:
+      version: v1
+  - name: v2
+    labels:
+      version: v2
+
+---
+# Gateway configuration
+apiVersion: networking.istio.io/v1beta1
+kind: Gateway
+metadata:
+  name: sample-app-gateway
+  namespace: sample-app
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+  - port:
+      number: 80
+      name: http
+      protocol: HTTP
+    hosts:
+    - "app.example.com"
+    tls:
+      httpsRedirect: true
+  - port:
+      number: 443
+      name: https
+      protocol: HTTPS
+    hosts:
+    - "app.example.com"
+    tls:
+      mode: SIMPLE
+      credentialName: sample-app-tls
+
+---
+# Fault injection
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: sample-app-fault
+  namespace: sample-app
+spec:
+  hosts:
+  - sample-app
+  http:
+  - fault:
+      delay:
+        percentage:
+          value: 10
+        fixedDelay: 5s
+      abort:
+        percentage:
+          value: 5
+        httpStatus: 503
+    route:
+    - destination:
+        host: sample-app

@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: sample-app-alerts
+  namespace: monitoring
+  labels:
+    prometheus: kube-prometheus
+spec:
+  groups:
+  - name: sample-app
+    interval: 30s
+    rules:
+    # High error rate
+    - alert: HighErrorRate
+      expr: |
+        sum(rate(http_requests_total{status=~"5.."}[5m])) by (service)
+        /
+        sum(rate(http_requests_total[5m])) by (service)
+        > 0.05
+      for: 5m
+      labels:
+        severity: critical
+        team: platform
+      annotations:
+        summary: "High error rate on {{ $labels.service }}"
+        description: "Error rate is {{ $value | humanizePercentage }} on service {{ $labels.service }}"
+    
+    # High latency
+    - alert: HighLatency
+      expr: |
+        histogram_quantile(0.95,
+          sum(rate(http_request_duration_seconds_bucket[5m])) by (le, service)
+        ) > 1
+      for: 10m
+      labels:
+        severity: warning
+        team: platform
+      annotations:
+        summary: "High latency on {{ $labels.service }}"
+        description: "P95 latency is {{ $value }}s on service {{ $labels.service }}"
+    
+    # Pod crash looping
+    - alert: PodCrashLooping
+      expr: |
+        rate(kube_pod_container_status_restarts_total[15m]) > 0
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Pod {{ $labels.namespace }}/{{ $labels.pod }} crash looping"
+        description: "Pod is restarting {{ $value }} times per second"
+    
+    # High memory usage
+    - alert: HighMemoryUsage
+      expr: |
+        container_memory_usage_bytes{container!=""} 
+        / 
+        container_spec_memory_limit_bytes{container!=""} 
+        > 0.9
+      for: 10m
+      labels:
+        severity: warning
+      annotations:
+        summary: "High memory usage in {{ $labels.namespace }}/{{ $labels.pod }}"
+        description: "Memory usage is {{ $value | humanizePercentage }}"
+    
+    # High CPU usage
+    - alert: HighCPUUsage
+      expr: |
+        rate(container_cpu_usage_seconds_total{container!=""}[5m])
+        /
+        (container_spec_cpu_quota{container!=""} / 100000)
+        > 0.9
+      for: 10m
+      labels:
+        severity: warning
+      annotations:
+        summary: "High CPU usage in {{ $labels.namespace }}/{{ $labels.pod }}"
+        description: "CPU usage is {{ $value | humanizePercentage }}"
+    
+    # Deployment replica mismatch
+    - alert: DeploymentReplicasMismatch
+      expr: |
+        kube_deployment_spec_replicas{deployment!=""}
+        !=
+        kube_deployment_status_replicas_available{deployment!=""}
+      for: 15m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Deployment {{ $labels.namespace }}/{{ $labels.deployment }} replica mismatch"
+        description: "Desired: {{ $labels.spec_replicas }}, Available: {{ $value }}"
+    
+    # Persistent Volume almost full
+    - alert: PersistentVolumeAlmostFull
+      expr: |
+        kubelet_volume_stats_used_bytes{persistentvolumeclaim!=""}
+        /
+        kubelet_volume_stats_capacity_bytes{persistentvolumeclaim!=""}
+        > 0.85
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: "PVC {{ $labels.namespace }}/{{ $labels.persistentvolumeclaim }} almost full"
+        description: "Volume is {{ $value | humanizePercentage }} full"
+    
+    # Node disk pressure
+    - alert: NodeDiskPressure
+      expr: |
+        kube_node_status_condition{condition="DiskPressure",status="true"} == 1
+      for: 5m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Node {{ $labels.node }} under disk pressure"
+        description: "Node is experiencing disk pressure"
+
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: slo-recording-rules
+  namespace: monitoring
+  labels:
+    prometheus: kube-prometheus
+spec:
+  groups:
+  - name: slo-recording
+    interval: 30s
+    rules:
+    # Availability SLI
+    - record: slo:availability:ratio_rate5m
+      expr: |
+        sum(rate(http_requests_total{status!~"5.."}[5m])) by (service)
+        /
+        sum(rate(http_requests_total[5m])) by (service)
+    
+    # Latency SLI (P95 < 500ms)
+    - record: slo:latency:p95_5m
+      expr: |
+        histogram_quantile(0.95,
+          sum(rate(http_request_duration_seconds_bucket[5m])) by (le, service)
+        )
+    
+    # Error budget burn rate (fast)
+    - record: slo:error_budget_burn:rate1h
+      expr: |
+        (1 - slo:availability:ratio_rate5m) / (1 - 0.999)

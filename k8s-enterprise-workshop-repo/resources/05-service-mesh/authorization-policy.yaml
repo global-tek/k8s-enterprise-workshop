@@ -1,0 +1,91 @@
+---
+# Default deny all
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: deny-all
+  namespace: sample-app
+spec:
+  {}
+
+---
+# Allow specific paths
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-public
+  namespace: sample-app
+spec:
+  selector:
+    matchLabels:
+      app: sample-app
+  action: ALLOW
+  rules:
+  - to:
+    - operation:
+        paths: ["/health", "/metrics", "/public/*"]
+        methods: ["GET"]
+
+---
+# JWT authentication
+apiVersion: security.istio.io/v1beta1
+kind: RequestAuthentication
+metadata:
+  name: jwt-auth
+  namespace: sample-app
+spec:
+  selector:
+    matchLabels:
+      app: sample-app
+  jwtRules:
+  - issuer: "https://auth.example.com"
+    jwksUri: "https://auth.example.com/.well-known/jwks.json"
+    audiences:
+    - "sample-app"
+
+---
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: require-jwt
+  namespace: sample-app
+spec:
+  selector:
+    matchLabels:
+      app: sample-app
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        requestPrincipals: ["*"]
+    to:
+    - operation:
+        paths: ["/api/*"]
+
+---
+# Namespace-based access control
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-from-namespace
+  namespace: sample-app
+spec:
+  selector:
+    matchLabels:
+      app: backend
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        namespaces: ["sample-app", "frontend"]
+
+---
+# Service-to-service mTLS
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: sample-app
+spec:
+  mtls:
+    mode: STRICT

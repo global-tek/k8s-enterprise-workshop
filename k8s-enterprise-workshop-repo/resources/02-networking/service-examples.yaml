@@ -1,0 +1,106 @@
+---
+# ClusterIP Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+  namespace: sample-app
+spec:
+  type: ClusterIP
+  selector:
+    app: backend
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+    name: http
+
+---
+# Headless Service for StatefulSet
+apiVersion: v1
+kind: Service
+metadata:
+  name: database-headless
+  namespace: sample-app
+spec:
+  clusterIP: None
+  selector:
+    app: database
+  ports:
+  - port: 5432
+    targetPort: 5432
+    protocol: TCP
+    name: postgres
+
+---
+# NodePort Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-nodeport
+  namespace: sample-app
+spec:
+  type: NodePort
+  selector:
+    app: frontend
+  ports:
+  - port: 80
+    targetPort: 8080
+    nodePort: 30080
+    protocol: TCP
+    name: http
+
+---
+# LoadBalancer Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-loadbalancer
+  namespace: sample-app
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
+    service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled: "true"
+spec:
+  type: LoadBalancer
+  selector:
+    app: api
+  ports:
+  - port: 443
+    targetPort: 8443
+    protocol: TCP
+    name: https
+
+---
+# ExternalName Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: external-api
+  namespace: sample-app
+spec:
+  type: ExternalName
+  externalName: api.external-service.com
+
+---
+# Multi-port Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: multi-port-service
+  namespace: sample-app
+spec:
+  selector:
+    app: multi-app
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP
+    name: http
+  - port: 443
+    targetPort: 8443
+    protocol: TCP
+    name: https
+  - port: 9090
+    targetPort: 9090
+    protocol: TCP
+    name: metrics
