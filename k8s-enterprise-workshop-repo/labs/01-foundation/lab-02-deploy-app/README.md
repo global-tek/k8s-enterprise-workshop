@@ -330,9 +330,23 @@ exit
 
 HPA automatically scales pods based on CPU/memory usage.
 
-**Ensure metrics-server is running:**
+**Install metrics-server (if not already installed):**
 ```bash
-kubectl get deployment metrics-server -n kube-system
+# Check if metrics-server exists
+kubectl get deployment -n kube-system | grep metrics-server
+
+# If not found, install it
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+
+# Patch for Kind (insecure TLS)
+kubectl patch deployment metrics-server -n kube-system --type='json' \
+  -p='[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", "value": "--kubelet-insecure-tls"}]'
+
+# Wait for it to be ready
+kubectl wait --for=condition=available --timeout=300s deployment/metrics-server -n kube-system
+
+# Verify it's working
+kubectl top nodes
 ```
 
 **Create HPA:**
@@ -356,7 +370,7 @@ spec:
       name: cpu
       target:
         type: Utilization
-        averageUtilization: 70
+        averageUtilization: 50  # Lower threshold for demo with nginx
   - type: Resource
     resource:
       name: memory
@@ -397,12 +411,22 @@ kubectl get hpa my-app-hpa -n my-app --watch
 
 **Generate load to trigger scaling:**
 ```bash
-# Deploy load generator
-kubectl run load-generator --rm -it --image=busybox --namespace=my-app -- sh
+# Create multiple load generators for sufficient CPU load
+kubectl run load-generator-1 --image=busybox --namespace=my-app -- \
+  /bin/sh -c "while true; do wget -q -O- http://my-app.my-app.svc.cluster.local; done"
 
-# Inside the pod, generate load:
-while true; do wget -q -O- http://my-app.my-app.svc.cluster.local; done
+kubectl run load-generator-2 --image=busybox --namespace=my-app -- \
+  /bin/sh -c "while true; do wget -q -O- http://my-app.my-app.svc.cluster.local; done"
+
+kubectl run load-generator-3 --image=busybox --namespace=my-app -- \
+  /bin/sh -c "while true; do wget -q -O- http://my-app.my-app.svc.cluster.local; done"
+
+# For more aggressive load, use parallel requests:
+kubectl run load-generator-4 --image=busybox --namespace=my-app -- \
+  /bin/sh -c "while true; do wget -q -O- http://my-app & wget -q -O- http://my-app & wget -q -O- http://my-app & wait; done"
 ```
+
+**Note:** nginx is very efficient, so you need multiple load generators to reach the CPU threshold. For production workloads with more CPU-intensive applications, fewer load generators would be needed.
 
 **In another terminal, watch scaling:**
 ```bash
@@ -416,7 +440,20 @@ kubectl get pods -n my-app --watch
 kubectl top pods -n my-app
 ```
 
-**Stop load generation** (Ctrl+C in the load generator terminal), and watch scale-down after 5 minutes.
+**Stop load generation:**
+```bash
+# Delete load generators
+kubectl delete pod load-generator-1 load-generator-2 load-generator-3 load-generator-4 -n my-app
+
+# Watch scale-down (takes ~5 minutes due to stabilizationWindowSeconds)
+kubectl get hpa my-app-hpa -n my-app --watch
+```
+
+**Understanding HPA behavior:**
+- **Scale-up**: Happens quickly when CPU > threshold (within 30-60s)
+- **Scale-down**: Delayed by 5 minutes (300s stabilizationWindowSeconds) to prevent flapping
+- **CPU %**: Calculated as `(current usage / requested resources) * 100`
+- Example: Pod using 50m CPU with 100m request = 50% utilization
 
 ### Step 10: Update Application Configuration
 
@@ -508,16 +545,41 @@ kubectl get pods -n my-app -o wide
 
 ### Issue: HPA not scaling
 ```bash
-# Check metrics-server
-kubectl get deployment metrics-server -n kube-system
+# Check if metrics-server is installed and running
+kubectl get deployment -n kube-system | grep metrics-server
+kubectl get pods -n kube-system -l k8s-app=metrics-server
+
+# Test metrics collection
+kubectl top nodes
 kubectl top pods -n my-app
 
 # Check HPA status
 kubectl describe hpa my-app-hpa -n my-app
 
-# Verify resource requests are set
+# Verify resource requests are set (required for HPA)
 kubectl get deployment my-app -n my-app -o yaml | grep -A 5 resources
+
+# Check metrics-server logs if not working
+kubectl logs -n kube-system -l k8s-app=metrics-server
 ```
+
+**If HPA shows metrics but doesn't scale:**
+```bash
+# Check current utilization vs threshold
+kubectl get hpa my-app-hpa -n my-app
+# Example: cpu: 45%/70% means 45% usage vs 70% threshold (won't scale)
+
+# For demo purposes with nginx, lower the threshold:
+kubectl patch hpa my-app-hpa -n my-app --type='json' \
+  -p='[{"op": "replace", "path": "/spec/metrics/0/resource/target/averageUtilization", "value": 30}]'
+
+# Or increase load generation (create more load-generator pods)
+```
+
+**Key points:**
+- HPA calculates: `utilization = (current_usage / requested_resources) * 100`
+- nginx is very efficient - needs aggressive load or lower threshold for demos
+- Production apps (APIs, databases) typically use higher thresholds (70-80%)
 
 ## Best Practices
 

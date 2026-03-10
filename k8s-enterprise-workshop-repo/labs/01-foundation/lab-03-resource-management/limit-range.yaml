@@ -1,0 +1,38 @@
+# limit-range.yaml
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: resource-limits
+  namespace: resource-demo
+spec:
+  limits:
+  # Container limits
+  - type: Container
+    max:
+      cpu: "1"
+      memory: 1Gi
+    min:
+      cpu: 50m
+      memory: 64Mi
+    default:
+      cpu: 500m
+      memory: 512Mi
+    defaultRequest:
+      cpu: 100m
+      memory: 128Mi
+    maxLimitRequestRatio:
+      cpu: 4
+      memory: 4
+  
+  # Pod limits (sum of all containers)
+  - type: Pod
+    max:
+      cpu: "2"
+      memory: 2Gi
+  
+  # PersistentVolumeClaim limits
+  - type: PersistentVolumeClaim
+    max:
+      storage: 10Gi
+    min:
+      storage: 1Gi

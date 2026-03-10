@@ -67,6 +67,8 @@ nodes:
         extraArgs:
           quota-backend-bytes: "8589934592"  # 8GB
           auto-compaction-retention: "8"
+          heartbeat-interval: "200"  # Increase for stability (default: 100ms)
+          election-timeout: "2000"   # Increase for slow environments (default: 1000ms)
     apiServer:
       extraArgs:
         enable-admission-plugins: NodeRestriction,LimitRanger,ResourceQuota
@@ -87,6 +89,8 @@ nodes:
         extraArgs:
           quota-backend-bytes: "8589934592"
           auto-compaction-retention: "8"
+          heartbeat-interval: "200"
+          election-timeout: "2000"
           
 - role: control-plane
   kubeadmConfigPatches:
@@ -97,6 +101,8 @@ nodes:
         extraArgs:
           quota-backend-bytes: "8589934592"
           auto-compaction-retention: "8"
+          heartbeat-interval: "200"
+          election-timeout: "2000"
 
 # Worker nodes
 - role: worker
@@ -131,6 +137,7 @@ kubeadmConfigPatches:
 - **Stacked etcd**: etcd runs on control plane nodes (simpler but less isolated)
 - **3 Worker Nodes**: Ensures workload distribution
 - **etcd Tuning**: Increased quota and auto-compaction for production-like setup
+- **etcd Election Settings**: Increased heartbeat-interval (200ms) and election-timeout (2000ms) to prevent leader election failures in resource-constrained environments
 - **Admission Plugins**: Security and resource management controls
 - **Audit Logging**: Track API requests for security and compliance
 
@@ -165,20 +172,20 @@ enterprise-ha-worker3          Ready    <none>          2m    v1.28.0
 kubectl get pods -n kube-system -o wide | grep -E '(etcd|kube-apiserver|kube-scheduler|kube-controller)'
 
 # Verify etcd cluster health
-kubectl exec -n kube-system etcd-enterprise-ha-control-plane -- sh -c \
-  "ETCDCTL_API=3 etcdctl --endpoints=localhost:2379 \
+kubectl exec -n kube-system etcd-enterprise-ha-control-plane -- \
+  etcdctl --endpoints=https://127.0.0.1:2379 \
   --cacert=/etc/kubernetes/pki/etcd/ca.crt \
   --cert=/etc/kubernetes/pki/etcd/server.crt \
   --key=/etc/kubernetes/pki/etcd/server.key \
-  endpoint health"
+  endpoint health
 
 # Check etcd members
-kubectl exec -n kube-system etcd-enterprise-ha-control-plane -- sh -c \
-  "ETCDCTL_API=3 etcdctl --endpoints=localhost:2379 \
+kubectl exec -n kube-system etcd-enterprise-ha-control-plane -- \
+  etcdctl --endpoints=https://127.0.0.1:2379 \
   --cacert=/etc/kubernetes/pki/etcd/ca.crt \
   --cert=/etc/kubernetes/pki/etcd/server.crt \
   --key=/etc/kubernetes/pki/etcd/server.key \
-  member list"
+  member list
 ```
 
 ### Step 4: Test High Availability
@@ -315,13 +322,14 @@ echo ""
 
 echo "4. etcd Health:"
 for i in {1..3}; do
-  echo "Checking etcd on control-plane-${i}:"
-  kubectl exec -n kube-system etcd-enterprise-ha-control-plane$([[ $i == 1 ]] && echo "" || echo "$i") -- sh -c \
-    "ETCDCTL_API=3 etcdctl --endpoints=localhost:2379 \
+  NODE="etcd-enterprise-ha-control-plane$([[ $i == 1 ]] && echo "" || echo "$i")"
+  echo "Checking $NODE:"
+  kubectl exec -n kube-system "$NODE" -- \
+    etcdctl --endpoints=https://127.0.0.1:2379 \
     --cacert=/etc/kubernetes/pki/etcd/ca.crt \
     --cert=/etc/kubernetes/pki/etcd/server.crt \
     --key=/etc/kubernetes/pki/etcd/server.key \
-    endpoint health" 2>/dev/null || echo "Failed to check etcd-$i"
+    endpoint health 2>/dev/null || echo "Failed to check $NODE"
 done
 echo ""
 
@@ -377,6 +385,30 @@ kubectl logs -n kube-system etcd-<control-plane-name>
 
 # Verify certificates
 kubectl exec -n kube-system etcd-<control-plane-name> -- ls -la /etc/kubernetes/pki/etcd/
+```
+
+### Issue: etcd leader election fails during cluster creation
+```bash
+# This typically happens due to timing issues in multi-control-plane setups
+# Solution 1: Increase election and heartbeat timeouts (already configured above)
+
+# Solution 2: Delete and recreate cluster with proper timeouts
+kind delete cluster --name enterprise-ha
+kind create cluster --config ha-cluster-config.yaml
+
+# Solution 3: Check Docker resources
+docker stats  # Ensure sufficient CPU/memory
+
+# Solution 4: Verify etcd logs during creation
+docker logs enterprise-ha-control-plane 2>&1 | grep -i etcd
+
+# Check etcd election timeout settings
+kubectl exec -n kube-system etcd-enterprise-ha-control-plane -- \
+  etcdctl --endpoints=https://127.0.0.1:2379 \
+  --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+  --cert=/etc/kubernetes/pki/etcd/server.crt \
+  --key=/etc/kubernetes/pki/etcd/server.key \
+  endpoint status -w table
 ```
 
 ### Issue: Pods not distributing

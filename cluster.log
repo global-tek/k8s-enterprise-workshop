@@ -1,0 +1,1 @@
+ERROR: failed to create cluster: error reading file: open ha-cluster-config.yaml: no such file or directory

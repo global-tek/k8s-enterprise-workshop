@@ -1,0 +1,23 @@
+# resource-quota.yaml
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: compute-quota
+  namespace: resource-demo
+spec:
+  hard:
+    # Compute resources
+    requests.cpu: "2"
+    requests.memory: 4Gi
+    limits.cpu: "4"
+    limits.memory: 8Gi
+    
+    # Object counts
+    pods: "10"
+    services: "5"
+    configmaps: "10"
+    persistentvolumeclaims: "4"
+    secrets: "10"
+    
+    # Storage
+    requests.storage: "50Gi"

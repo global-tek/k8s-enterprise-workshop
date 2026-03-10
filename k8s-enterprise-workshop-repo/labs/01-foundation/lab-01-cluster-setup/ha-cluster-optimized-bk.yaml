@@ -1,0 +1,51 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: enterprise-ha
+
+# Optimized HA configuration for Kubernetes v1.35.0
+# Compatible with Kind v0.29.0+ 
+# - 3 control plane nodes with stacked etcd (HA with leader election)
+# - 2 worker nodes (optimized for system resources)
+# - Minimal patches using v1beta3 API (Kind's default)
+
+nodes:
+# First control plane node with etcd optimizations
+- role: control-plane
+  kubeadmConfigPatches:
+  - |
+    kind: ClusterConfiguration
+    apiVersion: kubeadm.k8s.io/v1beta3
+    etcd:
+      local:
+        extraArgs:
+          # Production-ready etcd settings
+          quota-backend-bytes: "8589934592"  # 8GB
+          auto-compaction-mode: "periodic"
+          auto-compaction-retention: "8"
+    # Minimal API server configuration
+    apiServer:
+      extraArgs:
+        enable-admission-plugins: "NodeRestriction"
+
+# Second control plane node
+- role: control-plane
+
+# Third control plane node
+- role: control-plane
+
+# Worker nodes with optimized settings
+- role: worker
+  labels:
+    workload-type: general
+    topology.kubernetes.io/zone: zone-a
+    
+- role: worker
+  labels:
+    workload-type: general
+    topology.kubernetes.io/zone: zone-b
+
+# Networking configuration
+networking:
+  podSubnet: "10.244.0.0/16"
+  serviceSubnet: "10.96.0.0/12"
+  disableDefaultCNI: false

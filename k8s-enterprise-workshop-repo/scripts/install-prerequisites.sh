@@ -13,9 +13,9 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # Versions
-KUBECTL_VERSION="1.28.0"
-KIND_VERSION="0.20.0"
-HELM_VERSION="3.13.0"
+KUBECTL_VERSION="1.33.0"
+KIND_VERSION="0.31.0"
+HELM_VERSION="3.18.0"
 
 # Utility functions
 log_info() {

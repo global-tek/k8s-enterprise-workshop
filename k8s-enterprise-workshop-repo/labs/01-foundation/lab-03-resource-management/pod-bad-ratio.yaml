@@ -1,0 +1,17 @@
+# pod-bad-ratio.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-bad-ratio
+  namespace: resource-demo
+spec:
+  containers:
+  - name: app
+    image: nginx:alpine
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m  # Ratio of 5:1 exceeds maxLimitRequestRatio of 4
+        memory: 512Mi

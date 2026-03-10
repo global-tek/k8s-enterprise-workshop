@@ -1,0 +1,26 @@
+# app-exceed-quota.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-exceed-quota
+  namespace: resource-demo
+spec:
+  replicas: 5  # This will likely exceed quota
+  selector:
+    matchLabels:
+      app: app-exceed-quota
+  template:
+    metadata:
+      labels:
+        app: app-exceed-quota
+    spec:
+      containers:
+      - name: app
+        image: nginx:alpine
+        resources:
+          requests:
+            cpu: 500m
+            memory: 1Gi
+          limits:
+            cpu: 1
+            memory: 2Gi
