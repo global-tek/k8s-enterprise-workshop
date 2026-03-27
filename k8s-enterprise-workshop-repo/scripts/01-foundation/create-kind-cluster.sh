@@ -98,7 +98,7 @@ generate_config() {
     local type=$1
     local config_file="/tmp/kind-${CLUSTER_NAME}.yaml"
     
-    log_info "Generating ${type} cluster configuration..."
+    log_info "Generating ${type} cluster configuration..." >&2
     
     case $type in
         minimal)

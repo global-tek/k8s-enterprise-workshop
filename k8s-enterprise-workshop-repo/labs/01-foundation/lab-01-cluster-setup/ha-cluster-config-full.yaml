@@ -1,0 +1,52 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: enterprise-ha
+nodes:
+# Control plane 1 (handles the HostPath mount for audit logs)
+- role: control-plane
+  extraMounts:
+  - hostPath: /tmp/kind-audit
+    containerPath: /var/log/kubernetes
+
+# Control planes 2 & 3 (No node-specific patches needed, they inherit the global ones)
+- role: control-plane
+- role: control-plane
+
+# Worker nodes
+- role: worker
+  labels:
+    workload-type: general
+- role: worker
+  labels:
+    workload-type: general
+- role: worker
+  labels:
+    workload-type: general
+
+networking:
+  podSubnet: "10.244.0.0/16"
+  serviceSubnet: "10.96.0.0/12"
+  disableDefaultCNI: false
+
+# Global Kubeadm Patches applied to the cluster
+kubeadmConfigPatches:
+- |
+  kind: ClusterConfiguration
+  etcd:
+    local:
+      dataDir: /var/lib/etcd
+      extraArgs:
+        quota-backend-bytes: "8589934592"  # 8GB
+        auto-compaction-retention: "8"
+  apiServer:
+    extraArgs:
+      enable-admission-plugins: NodeRestriction,LimitRanger,ResourceQuota
+      audit-log-path: /var/log/kubernetes/audit.log
+      audit-log-maxage: "30"
+      audit-log-maxbackup: "10"
+      audit-log-maxsize: "100"
+  controllerManager:
+    extraArgs:
+      node-monitor-period: "2s"
+      node-monitor-grace-period: "16s"
+      # pod-eviction-timeout: "30s"

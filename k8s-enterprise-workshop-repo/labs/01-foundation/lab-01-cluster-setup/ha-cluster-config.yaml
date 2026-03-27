@@ -2,7 +2,7 @@ kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 name: enterprise-ha
 nodes:
-# Three control plane nodes for HA etcd cluster (stacked topology)
+# Control plane nodes (stacked etcd)
 - role: control-plane
     
 - role: control-plane
