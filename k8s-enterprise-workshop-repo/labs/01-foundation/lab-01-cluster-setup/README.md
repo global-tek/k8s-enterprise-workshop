@@ -50,6 +50,10 @@ Deploy a production-like, highly available Kubernetes cluster using KinD with mu
 
 ### Step 1: Create the Cluster Configuration
 
+> **What:** Create the Cluster Configuration.
+> **Why:** This establishes a stable HA cluster baseline so the rest of the workshop can assume control planes and workers are healthy.
+
+
 Create a file named `ha-cluster-config-full.yaml`:
 
 ```yaml
@@ -118,6 +122,10 @@ kubeadmConfigPatches:
 
 ### Step 2: Create the Cluster
 
+> **What:** Create the Cluster.
+> **Why:** This establishes a stable HA cluster baseline so the rest of the workshop can assume control planes and workers are healthy.
+
+
 Before creating the cluster, verify host limits (Linux):
 
 ```bash
@@ -161,6 +169,10 @@ enterprise-ha-worker3          Ready    <none>          2m    v1.28.0
 
 ### Step 3: Verify Control Plane Components
 
+> **What:** Verify Control Plane Components.
+> **Why:** This establishes a stable HA cluster baseline so the rest of the workshop can assume control planes and workers are healthy.
+
+
 ```bash
 # Check control plane pods
 kubectl get pods -n kube-system -o wide | grep -E '(etcd|kube-apiserver|kube-scheduler|kube-controller)'
@@ -183,6 +195,10 @@ kubectl exec -n kube-system etcd-enterprise-ha-control-plane -- \
 ```
 
 ### Step 4: Test High Availability
+
+> **What:** Test High Availability.
+> **Why:** This establishes a stable HA cluster baseline so the rest of the workshop can assume control planes and workers are healthy.
+
 
 #### Test 1: API Server Failover
 
@@ -260,6 +276,10 @@ kubectl get pods -l app=distributed-app -o wide
 
 ### Step 5: Configure kubectl Context
 
+> **What:** Configure kubectl Context.
+> **Why:** This establishes a stable HA cluster baseline so the rest of the workshop can assume control planes and workers are healthy.
+
+
 ```bash
 # View current context
 kubectl config current-context
@@ -275,6 +295,10 @@ kubectl config set-context enterprise-ha --namespace=default
 ```
 
 ### Step 6: Install Essential Add-ons
+
+> **What:** Install Essential Add-ons.
+> **Why:** This establishes a stable HA cluster baseline so the rest of the workshop can assume control planes and workers are healthy.
+
 
 ```bash
 # Install metrics-server for resource monitoring
@@ -293,6 +317,10 @@ kubectl top pods -A
 ```
 
 ### Step 7: Verify Cluster Health
+
+> **What:** Verify Cluster Health.
+> **Why:** This establishes a stable HA cluster baseline so the rest of the workshop can assume control planes and workers are healthy.
+
 
 Create a health check script `check-cluster-health.sh`:
 

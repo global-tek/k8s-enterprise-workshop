@@ -69,6 +69,10 @@ Configure Prometheus AlertManager to detect issues through metric-based alerts, 
 
 ### Step 1: Verify Prometheus and AlertManager
 
+> **What:** Verify Prometheus and AlertManager.
+> **Why:** This configures alert routing and notifications before you test paging workflows.
+
+
 ```bash
 # Check existing Prometheus/AlertManager from Lab 01
 kubectl get pods -n monitoring
@@ -84,6 +88,10 @@ echo "AlertManager UI: http://localhost:9093"
 ```
 
 ### Step 2: Configure AlertManager for Slack
+
+> **What:** Configure AlertManager for Slack.
+> **Why:** This configures alert routing and notifications before you test paging workflows.
+
 
 Create Slack webhook:
 1. Go to https://api.slack.com/apps
@@ -204,6 +212,10 @@ kubectl wait --for=condition=ready pod -l app.kubernetes.io/name=alertmanager -n
 ```
 
 ### Step 3: Create Custom Alerting Rules
+
+> **What:** Create Custom Alerting Rules.
+> **Why:** This configures alert routing and notifications before you test paging workflows.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -333,6 +345,10 @@ kubectl get prometheusrule -n monitoring
 
 ### Step 4: Test Alerts with Demo Application
 
+> **What:** Test Alerts with Demo Application.
+> **Why:** This configures alert routing and notifications before you test paging workflows.
+
+
 Deploy an application that will trigger alerts:
 
 ```bash
@@ -392,6 +408,10 @@ EOF
 
 ### Step 5: View Active Alerts
 
+> **What:** View Active Alerts.
+> **Why:** This configures alert routing and notifications before you test paging workflows.
+
+
 Wait 5-10 minutes for alerts to fire, then:
 
 ```bash
@@ -407,6 +427,10 @@ kubectl port-forward -n monitoring svc/kube-prometheus-prometheus 9090:9090 &
 ```
 
 ### Step 6: Create Silence
+
+> **What:** Create Silence.
+> **Why:** This configures alert routing and notifications before you test paging workflows.
+
 
 Silence alerts during maintenance:
 
@@ -441,6 +465,10 @@ EOF
 
 ### Step 7: Configure Email Alerts
 
+> **What:** Configure Email Alerts.
+> **Why:** This configures alert routing and notifications before you test paging workflows.
+
+
 ```bash
 # Update AlertManager config with email receiver
 kubectl get secret alertmanager-kube-prometheus-alertmanager -n monitoring -o yaml | \
@@ -472,6 +500,10 @@ kubectl delete pod -n monitoring -l app.kubernetes.io/name=alertmanager
 ```
 
 ### Step 8: Add PagerDuty Integration
+
+> **What:** Add PagerDuty Integration.
+> **Why:** This configures alert routing and notifications before you test paging workflows.
+
 
 ```bash
 # Get PagerDuty integration key from PagerDuty console
@@ -508,6 +540,10 @@ kubectl delete pod -n monitoring -l app.kubernetes.io/name=alertmanager
 ```
 
 ### Step 9: Test Alert Routing
+
+> **What:** Test Alert Routing.
+> **Why:** This configures alert routing and notifications before you test paging workflows.
+
 
 ```bash
 # Create alert with team label
@@ -546,6 +582,10 @@ EOF
 
 ### Step 10: Implement Alert Templates
 
+> **What:** Implement Alert Templates.
+> **Why:** This configures alert routing and notifications before you test paging workflows.
+
+
 ```bash
 cat <<EOF | kubectl create configmap alertmanager-templates -n monitoring --from-literal=template.tmpl="
 {{ define "slack.default.title" }}
@@ -577,6 +617,10 @@ EOF
 
 ### Step 11: Monitor AlertManager Health
 
+> **What:** Monitor AlertManager Health.
+> **Why:** This configures alert routing and notifications before you test paging workflows.
+
+
 ```bash
 # Check AlertManager metrics
 kubectl port-forward -n monitoring svc/kube-prometheus-alertmanager 9093:9093 &
@@ -590,6 +634,10 @@ curl http://localhost:9093/metrics | grep alertmanager
 ```
 
 ### Step 12: Create Runbook Links
+
+> **What:** Create Runbook Links.
+> **Why:** This configures alert routing and notifications before you test paging workflows.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -

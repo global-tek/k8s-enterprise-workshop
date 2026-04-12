@@ -79,6 +79,10 @@ Benefits of eBPF:
 
 ### Step 1: Install Cilium
 
+> **What:** Install Cilium.
+> **Why:** This sets up Cilium and the eBPF datapath before you enforce policies and inspect flows.
+
+
 ```bash
 # Add Cilium Helm repository
 helm repo add cilium https://helm.cilium.io/
@@ -107,6 +111,10 @@ kubectl get pods -n kube-system -l k8s-app=cilium
 
 ### Step 2: Install Cilium CLI
 
+> **What:** Install Cilium CLI.
+> **Why:** This sets up Cilium and the eBPF datapath before you enforce policies and inspect flows.
+
+
 ```bash
 # Install Cilium CLI
 CILIUM_CLI_VERSION=$(curl -s https://raw.githubusercontent.com/cilium/cilium-cli/master/stable.txt)
@@ -127,6 +135,10 @@ cilium connectivity test
 ## Network Policies
 
 ### Step 3: Layer 3/4 Network Policies
+
+> **What:** Layer 3/4 Network Policies.
+> **Why:** This sets up Cilium and the eBPF datapath before you enforce policies and inspect flows.
+
 
 ```bash
 # Deploy test applications
@@ -291,6 +303,10 @@ wget -O- http://backend   # Should be denied (policy blocks)
 
 ### Step 4: Layer 7 Network Policies
 
+> **What:** Layer 7 Network Policies.
+> **Why:** This sets up Cilium and the eBPF datapath before you enforce policies and inspect flows.
+
+
 ```bash
 # Enable Layer 7 policy enforcement
 kubectl apply -f - <<EOF
@@ -343,6 +359,10 @@ curl -X POST http://backend/api/users  # Denied (POST from frontend)
 
 ### Step 5: Enable WireGuard Encryption
 
+> **What:** Enable WireGuard Encryption.
+> **Why:** This sets up Cilium and the eBPF datapath before you enforce policies and inspect flows.
+
+
 ```bash
 # WireGuard encryption already enabled during installation
 # Verify WireGuard is working
@@ -361,6 +381,10 @@ kubectl exec -n kube-system ds/cilium -- \
 ## Observability with Hubble
 
 ### Step 6: Access Hubble UI
+
+> **What:** Access Hubble UI.
+> **Why:** This sets up Cilium and the eBPF datapath before you enforce policies and inspect flows.
+
 
 ```bash
 # Port-forward Hubble UI
@@ -404,6 +428,10 @@ hubble observe --namespace demo --output jsonpb | \
 
 ### Step 7: Advanced Hubble Queries
 
+> **What:** Advanced Hubble Queries.
+> **Why:** This sets up Cilium and the eBPF datapath before you enforce policies and inspect flows.
+
+
 ```bash
 # DNS monitoring
 hubble observe --protocol dns
@@ -432,6 +460,10 @@ hubble observe --namespace demo --last 1000 -o json > flows.json
 ## Service Mesh Features
 
 ### Step 8: Implement Service Mesh without Sidecars
+
+> **What:** Implement Service Mesh without Sidecars.
+> **Why:** This sets up Cilium and the eBPF datapath before you enforce policies and inspect flows.
+
 
 ```bash
 # Configure Envoy-based L7 load balancing
@@ -495,6 +527,10 @@ EOF
 
 ### Step 9: Monitor eBPF Performance
 
+> **What:** Monitor eBPF Performance.
+> **Why:** This sets up Cilium and the eBPF datapath before you enforce policies and inspect flows.
+
+
 ```bash
 # View Cilium metrics
 kubectl port-forward -n kube-system svc/cilium-agent 9962:9962
@@ -541,6 +577,10 @@ EOF
 
 ### Step 10: BGP Integration
 
+> **What:** BGP Integration.
+> **Why:** This sets up Cilium and the eBPF datapath before you enforce policies and inspect flows.
+
+
 ```bash
 # Enable BGP for load balancer IP advertisement
 kubectl apply -f - <<EOF
@@ -568,6 +608,10 @@ EOF
 ```
 
 ### Step 11: Bandwidth Management
+
+> **What:** Bandwidth Management.
+> **Why:** This sets up Cilium and the eBPF datapath before you enforce policies and inspect flows.
+
 
 ```bash
 # Apply bandwidth limits

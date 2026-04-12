@@ -60,6 +60,10 @@ Deploy HashiCorp Vault in Kubernetes and integrate it with applications to secur
 
 ### Step 1: Install Vault Using Helm
 
+> **What:** Install Vault Using Helm.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
+
 ```bash
 # Add HashiCorp Helm repository
 helm repo add hashicorp https://helm.releases.hashicorp.com
@@ -87,6 +91,10 @@ You should see 3 vault pods, all showing 0/1 Ready.
 
 ### Step 2: Initialize Vault
 
+> **What:** Initialize Vault.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
+
 Initialize the first Vault pod:
 
 ```bash
@@ -112,6 +120,10 @@ echo "Root Token: $ROOT_TOKEN"
 ```
 
 ### Step 3: Unseal Vault Pods
+
+> **What:** Unseal Vault Pods.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
 
 Unseal requires 3 of 5 keys (threshold):
 
@@ -150,6 +162,10 @@ All should now show 1/1 Ready.
 
 ### Step 4: Enable Kubernetes Authentication
 
+> **What:** Enable Kubernetes Authentication.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
+
 ```bash
 # Login to Vault
 kubectl exec -n vault vault-0 -- vault login $ROOT_TOKEN
@@ -166,6 +182,10 @@ vault write auth/kubernetes/config \
 
 ### Step 5: Create a Secret Engine
 
+> **What:** Create a Secret Engine.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
+
 ```bash
 # Enable KV v2 secrets engine
 kubectl exec -n vault vault-0 -- vault secrets enable -path=secret kv-v2
@@ -181,6 +201,10 @@ kubectl exec -n vault vault-0 -- vault kv get secret/webapp/config
 ```
 
 ### Step 6: Create Vault Policy
+
+> **What:** Create Vault Policy.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
 
 ```bash
 # Create policy that allows reading the webapp secrets
@@ -200,6 +224,10 @@ kubectl exec -n vault vault-0 -- vault policy read webapp-policy
 
 ### Step 7: Configure Kubernetes Service Account
 
+> **What:** Configure Kubernetes Service Account.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
+
 ```bash
 # Create namespace for application
 kubectl create namespace webapp
@@ -216,6 +244,10 @@ kubectl exec -n vault vault-0 -- vault write auth/kubernetes/role/webapp \
 ```
 
 ### Step 8: Deploy App with Vault Agent Injector (Method 1)
+
+> **What:** Deploy App with Vault Agent Injector (Method 1).
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
 
 The Vault Agent Injector automatically adds sidecar containers:
 
@@ -273,6 +305,10 @@ You should see the exported environment variables!
 
 ### Step 9: Check Injected Files
 
+> **What:** Check Injected Files.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
+
 ```bash
 POD_NAME=$(kubectl get pod -n webapp -l app=webapp-agent -o jsonpath='{.items[0].metadata.name}')
 
@@ -284,6 +320,10 @@ kubectl exec -n webapp $POD_NAME -c app -- cat /vault/secrets/config
 ```
 
 ### Step 10: Deploy App with CSI Provider (Method 2)
+
+> **What:** Deploy App with CSI Provider (Method 2).
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
 
 Install Vault CSI Provider:
 
@@ -368,6 +408,10 @@ EOF
 ```
 
 ### Step 11: Dynamic Database Secrets
+
+> **What:** Dynamic Database Secrets.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
 
 Configure Vault to generate dynamic PostgreSQL credentials:
 
@@ -470,6 +514,10 @@ kubectl exec -n vault vault-0 -- vault read database/creds/webapp-db-role
 
 ### Step 12: Rotate Secrets
 
+> **What:** Rotate Secrets.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
+
 Update a secret and see it propagate:
 
 ```bash
@@ -489,6 +537,10 @@ kubectl logs -n webapp -l app=webapp-agent -c app -f
 
 ### Step 13: Enable Vault UI Access
 
+> **What:** Enable Vault UI Access.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
+
 ```bash
 # Port forward to access UI
 kubectl port-forward -n vault vault-0 8200:8200
@@ -505,6 +557,10 @@ In the UI you can:
 
 ### Step 14: Enable Audit Logging
 
+> **What:** Enable Audit Logging.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
+
 ```bash
 # Enable file audit device
 kubectl exec -n vault vault-0 -- vault audit enable file file_path=/vault/logs/audit.log
@@ -514,6 +570,10 @@ kubectl exec -n vault vault-0 -- tail -f /vault/logs/audit.log
 ```
 
 ### Step 15: Backup and Restore
+
+> **What:** Backup and Restore.
+> **Why:** This brings up a secret backend before applications start consuming protected credentials.
+
 
 Create a backup:
 

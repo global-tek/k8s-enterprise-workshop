@@ -67,6 +67,10 @@ Components:
 
 ### Step 1: Deploy Argo Rollouts Controller
 
+> **What:** Deploy Argo Rollouts Controller.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
+
 ```bash
 # Create namespace
 kubectl create namespace argo-rollouts
@@ -87,6 +91,10 @@ kubectl get pods -n argo-rollouts
 
 ### Step 2: Install Argo Rollouts CLI
 
+> **What:** Install Argo Rollouts CLI.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
+
 ```bash
 # macOS
 brew install argoproj/tap/kubectl-argo-rollouts
@@ -102,6 +110,10 @@ kubectl argo rollouts version
 
 ### Step 3: Install Argo Rollouts Dashboard (Optional)
 
+> **What:** Install Argo Rollouts Dashboard (Optional).
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
+
 ```bash
 # Port-forward to dashboard
 kubectl argo rollouts dashboard &
@@ -112,6 +124,10 @@ kubectl argo rollouts dashboard &
 ## Exercise 2: Blue-Green Deployment
 
 ### Step 1: Create Blue-Green Rollout
+
+> **What:** Create Blue-Green Rollout.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
 
 ```bash
 mkdir -p ~/gitops-rollouts/blue-green
@@ -247,6 +263,10 @@ kubectl apply -f blue-green/
 
 ### Step 2: Update and Test Blue-Green Deployment
 
+> **What:** Update and Test Blue-Green Deployment.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
+
 ```bash
 # Check current version
 kubectl argo rollouts get rollout bluegreen-demo -n rollouts-demo
@@ -272,6 +292,10 @@ kubectl argo rollouts abort bluegreen-demo -n rollouts-demo
 ## Exercise 3: Canary Deployment with Traffic Shaping
 
 ### Step 1: Create Canary Rollout with NGINX Ingress
+
+> **What:** Create Canary Rollout with NGINX Ingress.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
 
 ```bash
 mkdir -p ~/gitops-rollouts/canary
@@ -391,6 +415,10 @@ kubectl apply -f canary/
 
 ### Step 2: Create Analysis Templates
 
+> **What:** Create Analysis Templates.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
+
 ```bash
 cat <<EOF > canary/analysis-templates.yaml
 # Success rate analysis
@@ -486,6 +514,10 @@ kubectl apply -f canary/analysis-templates.yaml
 
 ### Step 3: Trigger Canary Deployment
 
+> **What:** Trigger Canary Deployment.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
+
 ```bash
 # Update image to trigger canary
 kubectl argo rollouts set image canary-demo \
@@ -511,6 +543,10 @@ kubectl argo rollouts abort canary-demo -n rollouts-demo
 ## Exercise 4: Automated Rollback Based on Metrics
 
 ### Step 1: Create Rollout with Background Analysis
+
+> **What:** Create Rollout with Background Analysis.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
 
 ```bash
 cat <<EOF > canary/rollout-auto-rollback.yaml
@@ -570,6 +606,10 @@ kubectl apply -f canary/rollout-auto-rollback.yaml
 
 ### Step 2: Simulate Failed Deployment
 
+> **What:** Simulate Failed Deployment.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
+
 ```bash
 # Deploy version with high error rate
 kubectl argo rollouts set image auto-rollback-demo \
@@ -587,6 +627,10 @@ kubectl describe analysisrun <failed-analysisrun-name> -n rollouts-demo
 ## Exercise 5: A/B Testing with Experiments
 
 ### Step 1: Create Experiment
+
+> **What:** Create Experiment.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
 
 ```bash
 cat <<EOF > canary/experiment.yaml
@@ -660,6 +704,10 @@ kubectl apply -f canary/experiment.yaml
 
 ### Step 2: Monitor Experiment
 
+> **What:** Monitor Experiment.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
+
 ```bash
 # Watch experiment
 kubectl get experiment experiment-demo -n rollouts-demo --watch
@@ -674,6 +722,10 @@ kubectl delete experiment experiment-demo -n rollouts-demo
 ## Exercise 6: ArgoCD Integration
 
 ### Step 1: Create ArgoCD Application for Rollouts
+
+> **What:** Create ArgoCD Application for Rollouts.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -709,6 +761,10 @@ EOF
 ```
 
 ### Step 2: Configure Rollout Sync Behavior
+
+> **What:** Configure Rollout Sync Behavior.
+> **Why:** This adds progressive delivery tooling before you run canary and blue-green updates.
+
 
 ```bash
 # Add annotation to prevent ArgoCD from interfering with Rollout

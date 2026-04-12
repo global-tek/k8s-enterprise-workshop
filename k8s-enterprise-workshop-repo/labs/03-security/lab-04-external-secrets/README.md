@@ -56,6 +56,10 @@ Deploy External Secrets Operator (ESO) to synchronize secrets from external secr
 
 ### Step 1: Install External Secrets Operator
 
+> **What:** Install External Secrets Operator.
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
+
 ```bash
 # Add External Secrets Helm repository
 helm repo add external-secrets https://charts.external-secrets.io
@@ -87,6 +91,10 @@ Expected CRDs:
 - clustersecretstores.external-secrets.io
 
 ### Step 2: Configure SecretStore for Vault
+
+> **What:** Configure SecretStore for Vault.
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
 
 Assuming Vault from Lab 03 is still running:
 
@@ -135,6 +143,10 @@ kubectl describe secretstore vault-backend -n app-secrets
 Status should show "Valid".
 
 ### Step 3: Create ExternalSecret to Sync from Vault
+
+> **What:** Create ExternalSecret to Sync from Vault.
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
 
 First, ensure secret exists in Vault:
 
@@ -196,6 +208,10 @@ kubectl get secret database-secret -n app-secrets -o jsonpath='{.data.DB_USERNAM
 
 ### Step 4: Use Synced Secret in Application
 
+> **What:** Use Synced Secret in Application.
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: apps/v1
@@ -255,6 +271,10 @@ kubectl logs -n app-secrets -l app=demo-app
 
 ### Step 5: Test Secret Rotation
 
+> **What:** Test Secret Rotation.
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
+
 Update the secret in Vault:
 
 ```bash
@@ -281,6 +301,10 @@ kubectl rollout restart deployment app-with-external-secrets -n app-secrets
 ```
 
 ### Step 6: ClusterSecretStore (Multi-Namespace)
+
+> **What:** ClusterSecretStore (Multi-Namespace).
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
 
 Create ClusterSecretStore for organization-wide use:
 
@@ -339,6 +363,10 @@ kubectl get secret app-config -n another-app
 
 ### Step 7: Template Secrets (Advanced)
 
+> **What:** Template Secrets (Advanced).
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
+
 Create formatted secrets using templates:
 
 ```bash
@@ -381,6 +409,10 @@ kubectl get secret db-connection-string -n app-secrets -o yaml
 
 ### Step 8: Find All Secrets with DataFrom
 
+> **What:** Find All Secrets with DataFrom.
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
+
 Sync all key-value pairs from asecret:
 
 ```bash
@@ -414,6 +446,10 @@ kubectl get secret app-env-vars -n app-secrets -o yaml
 ```
 
 ### Step 9: Secret Metadata and Labels
+
+> **What:** Secret Metadata and Labels.
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
 
 Add labels and annotations to generated secrets:
 
@@ -452,6 +488,10 @@ kubectl get secret metadata-secret -n app-secrets --show-labels
 
 ### Step 10: Handle Missing Secrets
 
+> **What:** Handle Missing Secrets.
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
+
 Configure behavior when external secret doesn't exist:
 
 ```bash
@@ -487,6 +527,10 @@ kubectl describe externalsecret optional-secret -n app-secrets
 ```
 
 ### Step 11: AWS Secrets Manager (Bonus)
+
+> **What:** AWS Secrets Manager (Bonus).
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
 
 If you have AWS credentials:
 
@@ -538,6 +582,10 @@ EOF
 
 ### Step 12: Monitor ExternalSecrets
 
+> **What:** Monitor ExternalSecrets.
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
+
 Check synchronization status:
 
 ```bash
@@ -557,6 +605,10 @@ Status includes:
 - `syncedResourceVersion`: Version of synced secret
 
 ### Step 13: Metrics and Monitoring
+
+> **What:** Metrics and Monitoring.
+> **Why:** This syncs secrets from an external manager before workloads read Kubernetes Secrets.
+
 
 ESO exposes Prometheus metrics:
 

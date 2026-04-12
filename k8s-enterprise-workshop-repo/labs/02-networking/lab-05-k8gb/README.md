@@ -49,6 +49,10 @@ For this lab, we'll simulate multi-cluster with two KinD clusters.
 
 ### Step 1: Create Two Clusters
 
+> **What:** Create Two Clusters.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
+
 ```bash
 # Cluster 1 (us-west)
 cat <<EOF > kind-cluster1.yaml
@@ -87,6 +91,10 @@ kind create cluster --config kind-cluster2.yaml
 
 ### Step 2: Label Clusters by Geographic Location
 
+> **What:** Label Clusters by Geographic Location.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
+
 ```bash
 # Switch to cluster 1
 kubectl config use-context kind-k8gb-us-west
@@ -100,6 +108,10 @@ kubectl label node k8gb-us-east-worker topology.kubernetes.io/region=us-east
 ```
 
 ### Step 3: Install K8GB on Cluster 1
+
+> **What:** Install K8GB on Cluster 1.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
 
 ```bash
 kubectl config use-context kind-k8gb-us-west
@@ -122,6 +134,10 @@ helm install k8gb k8gb/k8gb \
 
 ### Step 4: Install K8GB on Cluster 2
 
+> **What:** Install K8GB on Cluster 2.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
+
 ```bash
 kubectl config use-context kind-k8gb-us-east
 
@@ -143,6 +159,10 @@ kubectl get pods -n k8gb --context kind-k8gb-us-east
 ```
 
 ### Step 5: Deploy Application on Cluster 1
+
+> **What:** Deploy Application on Cluster 1.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
 
 ```bash
 kubectl config use-context kind-k8gb-us-west
@@ -190,6 +210,10 @@ EOF
 
 ### Step 6: Deploy Application on Cluster 2
 
+> **What:** Deploy Application on Cluster 2.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
+
 ```bash
 kubectl config use-context kind-k8gb-us-east
 kubectl create namespace demo-app
@@ -236,6 +260,10 @@ EOF
 
 ### Step 7: Create Gslb Resource on Cluster 1
 
+> **What:** Create Gslb Resource on Cluster 1.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
+
 ```bash
 kubectl config use-context kind-k8gb-us-west
 
@@ -265,6 +293,10 @@ EOF
 ```
 
 ### Step 8: Create Gslb Resource on Cluster 2
+
+> **What:** Create Gslb Resource on Cluster 2.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
 
 ```bash
 kubectl config use-context kind-k8gb-us-east
@@ -296,6 +328,10 @@ EOF
 
 ### Step 9: Verify Gslb Status
 
+> **What:** Verify Gslb Status.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
+
 ```bash
 # Cluster 1
 kubectl get gslb -n demo-app --context kind-k8gb-us-west -o yaml
@@ -307,6 +343,10 @@ kubectl get gslb -n demo-app --context kind-k8gb-us-east -o yaml
 Check `.status.serviceHealth` should show healthy endpoints.
 
 ### Step 10: Test Round Robin Strategy
+
+> **What:** Test Round Robin Strategy.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
 
 ```bash
 # Get the edge DNS server IPs from both clusters
@@ -322,6 +362,10 @@ done
 You should see IPs alternating between clusters!
 
 ### Step 11: Implement Failover Strategy
+
+> **What:** Implement Failover Strategy.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
 
 Update Gslb to use failover instead of round-robin:
 
@@ -373,6 +417,10 @@ dig @$EDGE_DNS_1 demo.example.com +short
 
 ### Step 12: Geo-Location Based Routing
 
+> **What:** Geo-Location Based Routing.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
+
 ```bash
 cat <<EOF | kubectl apply -f - --context kind-k8gb-us-west
 apiVersion: k8gb.absa.oss/v1beta1
@@ -403,6 +451,10 @@ With geoip strategy, users are directed to nearest cluster based on location.
 
 ### Step 13: Monitor Global Traffic
 
+> **What:** Monitor Global Traffic.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
+
 **Check Gslb events:**
 ```bash
 kubectl get events -n demo-app --context kind-k8gb-us-west | grep Gslb
@@ -419,6 +471,10 @@ kubectl get gslb demo-gslb -n demo-app -o jsonpath='{.status.serviceHealth}' --c
 ```
 
 ### Step 14: Split-Brain Protection
+
+> **What:** Split-Brain Protection.
+> **Why:** This prepares multi-cluster global load balancing so traffic can fail over by geography.
+
 
 K8GB detects split-brain scenarios (both clusters think they're primary).
 

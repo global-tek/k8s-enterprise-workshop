@@ -77,6 +77,10 @@ External Request (HTTP)
 
 #### Step 1: Check Default mTLS Status
 
+> **What:** Check Default mTLS Status.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
+
 ```bash
 # Verify Istio mTLS configuration
 kubectl get peerauthentication -n istio-system
@@ -90,6 +94,10 @@ istioctl dashboard kiali
 
 #### Step 2: View Current Traffic (Unencrypted)
 
+> **What:** View Current Traffic (Unencrypted).
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
+
 ```bash
 # Create a test pod without sidecar
 kubectl run -n bookinfo test-pod --image=curlimages/curl --command -- sleep infinity
@@ -101,6 +109,10 @@ kubectl exec -n bookinfo test-pod -- curl -s http://reviews:9080/reviews/0
 ```
 
 #### Step 3: Verify Certificates
+
+> **What:** Verify Certificates.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
 
 ```bash
 # Check Envoy certificates
@@ -114,6 +126,10 @@ istioctl proxy-config secret $(kubectl get pod -n bookinfo -l app=productpage -o
 ### Part 2: Enable Strict mTLS (20 minutes)
 
 #### Step 4: Enable Strict mTLS for Entire Mesh
+
+> **What:** Enable Strict mTLS for Entire Mesh.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -133,6 +149,10 @@ kubectl get peerauthentication -n istio-system default -o yaml
 
 #### Step 5: Test Strict mTLS Enforcement
 
+> **What:** Test Strict mTLS Enforcement.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
+
 ```bash
 # Try to access from pod without sidecar (should FAIL)
 kubectl exec -n bookinfo test-pod -- curl -s http://reviews:9080/reviews/0 --max-time 5 || echo "Connection refused - mTLS working!"
@@ -143,6 +163,10 @@ kubectl exec -n bookinfo $(kubectl get pod -n bookinfo -l app=productpage -o jso
 ```
 
 #### Step 6: Verify Encrypted Traffic with tcpdump
+
+> **What:** Verify Encrypted Traffic with tcpdump.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
 
 ```bash
 # Install tcpdump in a sidecar
@@ -163,6 +187,10 @@ kubectl exec -n bookinfo $(kubectl get pod -n bookinfo -l app=productpage -o jso
 ### Part 3: Namespace-Level mTLS Configuration (15 minutes)
 
 #### Step 7: Per-Namespace mTLS Policy
+
+> **What:** Per-Namespace mTLS Policy.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
 
 ```bash
 # Create test namespace with PERMISSIVE mode
@@ -217,6 +245,10 @@ EOF
 
 #### Step 8: Service-Level mTLS Override
 
+> **What:** Service-Level mTLS Override.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: security.istio.io/v1beta1
@@ -242,6 +274,10 @@ EOF
 
 #### Step 9: Deny All by Default
 
+> **What:** Deny All by Default.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: security.istio.io/v1beta1
@@ -258,6 +294,10 @@ curl -s http://$GATEWAY_URL/productpage --max-time 5 || echo "Access denied"
 ```
 
 #### Step 10: Allow Specific Service-to-Service Communication
+
+> **What:** Allow Specific Service-to-Service Communication.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -331,6 +371,10 @@ curl -s http://$GATEWAY_URL/productpage | grep -o "<title>.*</title>"
 
 #### Step 11: HTTP Method-Based Authorization
 
+> **What:** HTTP Method-Based Authorization.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: security.istio.io/v1beta1
@@ -370,6 +414,10 @@ EOF
 
 #### Step 12: Path-Based Authorization
 
+> **What:** Path-Based Authorization.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: security.istio.io/v1beta1
@@ -397,6 +445,10 @@ EOF
 
 #### Step 13: Configure JWT Authentication
 
+> **What:** Configure JWT Authentication.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
+
 ```bash
 # First, install jwcrypto for JWT generation
 kubectl run -n bookinfo jwt-generator --image=python:3.11-slim --command -- sleep infinity
@@ -423,6 +475,10 @@ EOF
 
 #### Step 14: Require JWT for Access
 
+> **What:** Require JWT for Access.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: security.istio.io/v1beta1
@@ -447,6 +503,10 @@ curl -s http://$GATEWAY_URL/productpage --max-time 5 || echo "JWT required"
 
 #### Step 15: Generate and Use JWT
 
+> **What:** Generate and Use JWT.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
+
 ```bash
 # Download sample JWT
 TOKEN=$(curl https://raw.githubusercontent.com/istio/istio/release-1.20/security/tools/jwt/samples/demo.jwt -s)
@@ -462,6 +522,10 @@ curl -s http://$GATEWAY_URL/productpage -H "Authorization: Bearer $EXPIRED_TOKEN
 ### Part 6: Advanced Authorization Patterns (15 minutes)
 
 #### Step 16: IP-Based Authorization
+
+> **What:** IP-Based Authorization.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -500,6 +564,10 @@ EOF
 
 #### Step 17: Custom Header-Based Authorization
 
+> **What:** Custom Header-Based Authorization.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: security.istio.io/v1beta1
@@ -527,6 +595,10 @@ curl -s http://$GATEWAY_URL/productpage \
 ```
 
 #### Step 18: Time-Based Access Control
+
+> **What:** Time-Based Access Control.
+> **Why:** This enables mTLS and authorization before you rely on encrypted service-to-service calls.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -

@@ -68,6 +68,10 @@ lab-02-dr-planning-testing/
 
 ### Step 1: Define RTO and RPO Targets
 
+> **What:** Define RTO and RPO Targets.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
+
 ```bash
 # Create application tier classification
 cat <<EOF | kubectl apply -f -
@@ -134,6 +138,10 @@ kubectl label namespace analytics tier=tier2
 
 ### Step 2: Calculate Resource Requirements
 
+> **What:** Calculate Resource Requirements.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
+
 ```bash
 cat <<'EOF' > calculate-dr-resources.sh
 #!/bin/bash
@@ -173,6 +181,10 @@ chmod +x calculate-dr-resources.sh
 ## Exercise 2: Active-Passive DR Setup (30 minutes)
 
 ### Step 3: Deploy Active-Passive Architecture
+
+> **What:** Deploy Active-Passive Architecture.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
 
 ```bash
 # Primary cluster (active)
@@ -308,6 +320,10 @@ EOF
 
 ### Step 4: Configure Automated Backup Replication
 
+> **What:** Configure Automated Backup Replication.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
+
 ```bash
 # Schedule continuous backups on primary
 cat <<EOF | kubectl apply -f - --context primary-cluster
@@ -350,6 +366,10 @@ velero backup get | grep payment-service
 ## Exercise 3: DR Runbook Creation (20 minutes)
 
 ### Step 5: Create Failover Runbook
+
+> **What:** Create Failover Runbook.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
 
 ```bash
 cat <<'EOF' > failover-runbook.md
@@ -396,6 +416,10 @@ psql -h replica-db.us-west-2.rds.amazonaws.com -U admin -c "
 ## Failover Execution
 
 ### Step 1: Stop Primary (if accessible)
+
+> **What:** Stop Primary (if accessible).
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
 ```bash
 # Scale down primary deployments to prevent split-brain
 kubectl --context primary-cluster scale deployment payment-api \
@@ -403,6 +427,10 @@ kubectl --context primary-cluster scale deployment payment-api \
 ```
 
 ### Step 2: Promote Secondary Database
+
+> **What:** Promote Secondary Database.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
 ```bash
 # Promote RDS replica to primary
 aws rds promote-read-replica \
@@ -416,6 +444,10 @@ aws rds wait db-instance-available \
 ```
 
 ### Step 3: Restore Application State
+
+> **What:** Restore Application State.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
 ```bash
 # Get latest backup
 LATEST_BACKUP=$(velero backup get --context secondary-cluster \
@@ -432,6 +464,10 @@ kubectl --context secondary-cluster scale deployment payment-api \
 ```
 
 ### Step 4: Update DNS
+
+> **What:** Update DNS.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
 ```bash
 # Update DNS to point to secondary region
 # (ExternalDNS should auto-update, or manual change)
@@ -451,6 +487,10 @@ aws route53 change-resource-record-sets \
 ```
 
 ### Step 5: Validation
+
+> **What:** Validation.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
 ```bash
 # Test application endpoint
 curl -f https://api.payments.example.com/health
@@ -496,6 +536,10 @@ EOF
 ```
 
 ### Step 6: Create Automated Failover Script
+
+> **What:** Create Automated Failover Script.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
 
 ```bash
 cat <<'EOF' > failover-automation.sh
@@ -579,6 +623,10 @@ chmod +x failover-automation.sh
 ## Exercise 4: DR Testing and Validation (30 minutes)
 
 ### Step 7: Automated RTO/RPO Testing
+
+> **What:** Automated RTO/RPO Testing.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
 
 ```bash
 cat <<'EOF' > rto-rpo-test.sh
@@ -685,6 +733,10 @@ chmod +x rto-rpo-test.sh
 
 ### Step 8: Chaos Engineering for DR
 
+> **What:** Chaos Engineering for DR.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
+
 ```bash
 # Install LitmusChaos for DR testing
 kubectl apply -f https://litmuschaos.github.io/litmus/litmus-operator-v2.14.0.yaml
@@ -731,6 +783,10 @@ kubectl describe chaosengine dr-region-failure -n payment-service
 ```
 
 ### Step 9: Create DR Dashboard
+
+> **What:** Create DR Dashboard.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -793,6 +849,10 @@ EOF
 ## Exercise 5: DR Drill Automation (15 minutes)
 
 ### Step 10: Scheduled DR Drills
+
+> **What:** Scheduled DR Drills.
+> **Why:** This defines RTO and RPO targets before you build disaster recovery runbooks.
+
 
 ```bash
 # Create quarterly DR drill CronJob

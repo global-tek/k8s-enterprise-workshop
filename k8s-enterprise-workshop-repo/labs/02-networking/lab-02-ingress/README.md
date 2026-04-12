@@ -50,6 +50,10 @@ Deploy and configure NGINX Ingress Controller to route external HTTP/HTTPS traff
 
 ### Step 1: Create a Cluster with Extra Port Mappings
 
+> **What:** Create a Cluster with Extra Port Mappings.
+> **Why:** This sets up external HTTP entry points so the later routing examples have a stable ingress layer.
+
+
 For KinD, we need to map ports 80 and 443:
 
 ```bash
@@ -81,6 +85,10 @@ kind create cluster --config kind-ingress-cluster.yaml
 
 ### Step 2: Install NGINX Ingress Controller
 
+> **What:** Install NGINX Ingress Controller.
+> **Why:** This sets up external HTTP entry points so the later routing examples have a stable ingress layer.
+
+
 ```bash
 kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
 ```
@@ -100,6 +108,10 @@ kubectl get svc -n ingress-nginx
 ```
 
 ### Step 3: Deploy Sample Applications
+
+> **What:** Deploy Sample Applications.
+> **Why:** This sets up external HTTP entry points so the later routing examples have a stable ingress layer.
+
 
 Create a namespace and deploy multiple apps:
 
@@ -229,6 +241,10 @@ kubectl get svc -n web-apps
 
 ### Step 4: Create Basic Ingress (Host-Based Routing)
 
+> **What:** Create Basic Ingress (Host-Based Routing).
+> **Why:** This sets up external HTTP entry points so the later routing examples have a stable ingress layer.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: networking.k8s.io/v1
@@ -280,6 +296,10 @@ kubectl describe ingress web-ingress -n web-apps
 
 ### Step 5: Test Host-Based Routing
 
+> **What:** Test Host-Based Routing.
+> **Why:** This sets up external HTTP entry points so the later routing examples have a stable ingress layer.
+
+
 Add entries to /etc/hosts (or use curl with Host header):
 
 ```bash
@@ -304,6 +324,10 @@ curl -H "Host: shop.local" http://localhost
 ✅ Each should return different content based on the host!
 
 ### Step 6: Path-Based Routing
+
+> **What:** Path-Based Routing.
+> **Why:** This sets up external HTTP entry points so the later routing examples have a stable ingress layer.
+
 
 Create a single ingress with multiple paths:
 
@@ -356,6 +380,10 @@ curl http://myapp.local/shop
 ```
 
 ### Step 7: Implement TLS/SSL
+
+> **What:** Implement TLS/SSL.
+> **Why:** This sets up external HTTP entry points so the later routing examples have a stable ingress layer.
+
 
 Create a self-signed certificate:
 
@@ -420,6 +448,10 @@ curl -k https://secure.local
 
 ### Step 8: Advanced Annotations
 
+> **What:** Advanced Annotations.
+> **Why:** This sets up external HTTP entry points so the later routing examples have a stable ingress layer.
+
+
 Rate limiting, authentication, and more:
 
 ```bash
@@ -458,6 +490,10 @@ EOF
 ```
 
 ### Step 9: Canary Deployments
+
+> **What:** Canary Deployments.
+> **Why:** This sets up external HTTP entry points so the later routing examples have a stable ingress layer.
+
 
 Deploy a v2 of the API:
 
@@ -542,6 +578,10 @@ done
 You should see ~10% responses from v2!
 
 ### Step 10: Monitoring and Debugging
+
+> **What:** Monitoring and Debugging.
+> **Why:** This sets up external HTTP entry points so the later routing examples have a stable ingress layer.
+
 
 **Check ingress controller logs:**
 ```bash

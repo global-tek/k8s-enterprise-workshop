@@ -54,6 +54,10 @@ Deploy OPA Gatekeeper to enforce custom policies using Rego language, implementi
 
 ### Step 1: Install OPA Gatekeeper
 
+> **What:** Install OPA Gatekeeper.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
+
 ```bash
 # Install latest version
 kubectl apply -f https://raw.githubusercontent.com/open-policy-agent/gatekeeper/v3.15.0/deploy/gatekeeper.yaml
@@ -84,6 +88,10 @@ Expected CRDs:
 - assignmetadata.mutations.gatekeeper.sh
 
 ### Step 2: Create Your First ConstraintTemplate
+
+> **What:** Create Your First ConstraintTemplate.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
 
 This template requires specific labels on all namespaces:
 
@@ -148,6 +156,10 @@ kubectl describe constrainttemplate k8srequiredlabels
 
 ### Step 3: Create a Constraint from the Template
 
+> **What:** Create a Constraint from the Template.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
+
 Require "owner" and "environment" labels on all namespaces:
 
 ```bash
@@ -179,6 +191,10 @@ kubectl describe k8srequiredlabels ns-must-have-owner-and-env
 
 ### Step 4: Test the Policy - Create Compliant Namespace
 
+> **What:** Test the Policy - Create Compliant Namespace.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
+
 ```bash
 # This should SUCCEED
 cat <<EOF | kubectl apply -f -
@@ -197,6 +213,10 @@ kubectl get ns compliant-ns --show-labels
 ✅ Success!
 
 ### Step 5: Test the Policy - Create Non-Compliant Namespace
+
+> **What:** Test the Policy - Create Non-Compliant Namespace.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
 
 ```bash
 # This should FAIL - missing labels
@@ -226,6 +246,10 @@ EOF
 Expected error: "Label <environment: testing> does not match required regex: ^(dev|staging|prod)$"
 
 ### Step 6: Container Image Registry Policy
+
+> **What:** Container Image Registry Policy.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
 
 Only allow images from approved registries:
 
@@ -309,6 +333,10 @@ kubectl run nginx --image=gcr.io/mycompany/nginx:alpine -n staging-test --dry-ru
 
 ### Step 7: Require Resource Limits
 
+> **What:** Require Resource Limits.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
+
 Ensure all containers have CPU/memory limits:
 
 ```bash
@@ -375,6 +403,10 @@ EOF
 
 ### Step 8: Block Privileged Containers
 
+> **What:** Block Privileged Containers.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: templates.gatekeeper.sh/v1
@@ -427,6 +459,10 @@ kubectl run privileged-test --image=nginx --dry-run=client -o yaml \
 
 ### Step 9: Use Mutations to Auto-Add Labels
 
+> **What:** Use Mutations to Auto-Add Labels.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
+
 Automatically add labels to resources:
 
 ```bash
@@ -460,6 +496,10 @@ kubectl delete pod test-mutation
 
 ### Step 10: Audit Existing Resources
 
+> **What:** Audit Existing Resources.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
+
 Gatekeeper continuously audits existing resources in the cluster:
 
 ```bash
@@ -476,6 +516,10 @@ kubectl get k8srequiredlabels ns-must-have-owner-and-env -o jsonpath='{.status.v
 ```
 
 ### Step 11: Exclude Namespaces from Policies
+
+> **What:** Exclude Namespaces from Policies.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
 
 Exempt system namespaces:
 
@@ -500,6 +544,10 @@ EOF
 
 ### Step 12: Dry Run Mode for Testing
 
+> **What:** Dry Run Mode for Testing.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
+
 Test policies without enforcement:
 
 ```bash
@@ -521,6 +569,10 @@ kubectl annotate k8srequiredlabels ns-must-have-owner-and-env \
 
 ### Step 13: Export and Backup Policies
 
+> **What:** Export and Backup Policies.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
+
 ```bash
 # Export all constraint templates
 kubectl get constrainttemplates -o yaml > gatekeeper-templates-backup.yaml
@@ -533,6 +585,10 @@ kubectl get assign,assignmetadata -A -o yaml > gatekeeper-mutations-backup.yaml
 ```
 
 ### Step 14: Monitor Gatekeeper Metrics
+
+> **What:** Monitor Gatekeeper Metrics.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
 
 ```bash
 # Port forward to metrics endpoint
@@ -550,6 +606,10 @@ Key metrics:
 - `gatekeeper_violations` - Current violations
 
 ### Step 15: Advanced Rego - Unique Ingress Hosts
+
+> **What:** Advanced Rego - Unique Ingress Hosts.
+> **Why:** This creates policy templates and constraints before you enforce cluster-wide rules with Rego.
+
 
 Ensure no two Ingresses use the same hostname:
 

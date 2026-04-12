@@ -46,6 +46,10 @@ Implement Pod Security Standards to enforce security policies at the namespace l
 
 ### Step 1: Verify PSS is Enabled
 
+> **What:** Verify PSS is Enabled.
+> **Why:** This introduces namespace-level admission controls before you test compliant and non-compliant pods.
+
+
 Check API server for Pod Security admission:
 
 ```bash
@@ -55,6 +59,10 @@ kubectl api-versions | grep admission
 For KinD/kubeadm, PSS is enabled by default in 1.25+.
 
 ### Step 2: Create Test Namespaces with Different Levels
+
+> **What:** Create Test Namespaces with Different Levels.
+> **Why:** This introduces namespace-level admission controls before you test compliant and non-compliant pods.
+
 
 ```bash
 # Privileged namespace (allows everything)
@@ -101,6 +109,10 @@ kubectl get ns --show-labels | grep pss
 
 ### Step 3: Test Privileged Pod (Should Work Everywhere)
 
+> **What:** Test Privileged Pod (Should Work Everywhere).
+> **Why:** This introduces namespace-level admission controls before you test compliant and non-compliant pods.
+
+
 ```bash
 cat <<EOF > privileged-pod.yaml
 apiVersion: v1
@@ -137,6 +149,10 @@ kubectl apply -f privileged-pod.yaml -n pss-restricted || echo "BLOCKED ✓"
 
 ### Step 4: Test Baseline-Compliant Pod
 
+> **What:** Test Baseline-Compliant Pod.
+> **Why:** This introduces namespace-level admission controls before you test compliant and non-compliant pods.
+
+
 ```bash
 cat <<EOF > baseline-pod.yaml
 apiVersion: v1
@@ -166,6 +182,10 @@ kubectl apply -f baseline-pod.yaml -n pss-restricted || echo "BLOCKED ✓"
 ```
 
 ### Step 5: Create Restricted-Compliant Pod
+
+> **What:** Create Restricted-Compliant Pod.
+> **Why:** This introduces namespace-level admission controls before you test compliant and non-compliant pods.
+
 
 ```bash
 cat <<EOF > restricted-pod.yaml
@@ -212,6 +232,10 @@ kubectl get pods --all-namespaces -l '' | grep restricted-pod
 ```
 
 ### Step 6: Understand Specific Violations
+
+> **What:** Understand Specific Violations.
+> **Why:** This introduces namespace-level admission controls before you test compliant and non-compliant pods.
+
 
 Test each restricted requirement:
 
@@ -280,6 +304,10 @@ Error: `capabilities added beyond allowed set`
 
 ### Step 7: Create Deployment with PSS Compliance
 
+> **What:** Create Deployment with PSS Compliance.
+> **Why:** This introduces namespace-level admission controls before you test compliant and non-compliant pods.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: apps/v1
@@ -342,6 +370,10 @@ kubectl get pods -n pss-restricted
 
 ### Step 8: Use Warning Mode for Migration
 
+> **What:** Use Warning Mode for Migration.
+> **Why:** This introduces namespace-level admission controls before you test compliant and non-compliant pods.
+
+
 Create namespace with warn/audit but not enforce:
 
 ```bash
@@ -367,6 +399,10 @@ You'll see warnings but pod is created. Check audit logs for violations.
 
 ### Step 9: Progressive Migration Strategy
 
+> **What:** Progressive Migration Strategy.
+> **Why:** This introduces namespace-level admission controls before you test compliant and non-compliant pods.
+
+
 Create namespace with version-specific enforcement:
 
 ```bash
@@ -391,6 +427,10 @@ EOF
 ```
 
 ### Step 10: Default Cluster-Wide PSS
+
+> **What:** Default Cluster-Wide PSS.
+> **Why:** This introduces namespace-level admission controls before you test compliant and non-compliant pods.
+
 
 Apply PSS to all new namespaces via admission configuration:
 
@@ -423,6 +463,10 @@ For KinD, add to cluster config before creation.
 
 ### Step 11: Verify Pod Security Context
 
+> **What:** Verify Pod Security Context.
+> **Why:** This introduces namespace-level admission controls before you test compliant and non-compliant pods.
+
+
 ```bash
 # Check deployed pod's actual security context
 kubectl get pod restricted-pod -n pss-restricted -o yaml | grep -A 20 securityContext
@@ -432,6 +476,10 @@ kubectl get pods --all-namespaces -o jsonpath='{range .items[*]}{.metadata.names
 ```
 
 ### Step 12: SecurityContext Templates
+
+> **What:** SecurityContext Templates.
+> **Why:** This introduces namespace-level admission controls before you test compliant and non-compliant pods.
+
 
 Create templates for common scenarios:
 

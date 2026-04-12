@@ -70,6 +70,10 @@ Flow:
 
 ### Step 1: Install Kubebuilder
 
+> **What:** Install Kubebuilder.
+> **Why:** This creates the operator scaffold before you implement reconciliation loops and webhooks.
+
+
 ```bash
 # Install Kubebuilder
 curl -L -o kubebuilder https://go.kubebuilder.io/dl/latest/$(go env GOOS)/$(go env GOARCH)
@@ -81,6 +85,10 @@ kubebuilder version
 ```
 
 ### Step 2: Initialize Project
+
+> **What:** Initialize Project.
+> **Why:** This creates the operator scaffold before you implement reconciliation loops and webhooks.
+
 
 ```bash
 # Create project directory
@@ -106,6 +114,10 @@ kubebuilder create api \
 ## Implementation
 
 ### Step 3: Define Custom Resource
+
+> **What:** Define Custom Resource.
+> **Why:** This creates the operator scaffold before you implement reconciliation loops and webhooks.
+
 
 ```bash
 # Edit api/v1alpha1/webapp_types.go
@@ -226,6 +238,10 @@ make manifests
 ```
 
 ### Step 4: Implement Controller
+
+> **What:** Implement Controller.
+> **Why:** This creates the operator scaffold before you implement reconciliation loops and webhooks.
+
 
 ```bash
 # Edit internal/controller/webapp_controller.go
@@ -556,6 +572,10 @@ EOF
 
 ### Step 5: Add Validation Webhook
 
+> **What:** Add Validation Webhook.
+> **Why:** This creates the operator scaffold before you implement reconciliation loops and webhooks.
+
+
 ```bash
 # Create webhook
 kubebuilder create webhook \
@@ -642,6 +662,10 @@ EOF
 
 ### Step 6: Build and Deploy
 
+> **What:** Build and Deploy.
+> **Why:** This creates the operator scaffold before you implement reconciliation loops and webhooks.
+
+
 ```bash
 # Generate manifests
 make manifests generate
@@ -660,6 +684,10 @@ kubectl get pods -n webapp-operator-system
 ```
 
 ### Step 7: Test Custom Resource
+
+> **What:** Test Custom Resource.
+> **Why:** This creates the operator scaffold before you implement reconciliation loops and webhooks.
+
 
 ```bash
 # Create a WebApp instance
@@ -699,6 +727,10 @@ kubectl logs -n webapp-operator-system deployment/webapp-operator-controller-man
 
 ### Step 8: Test Webhooks
 
+> **What:** Test Webhooks.
+> **Why:** This creates the operator scaffold before you implement reconciliation loops and webhooks.
+
+
 ```bash
 # Test validation (should fail)
 cat <<EOF | kubectl apply -f -
@@ -731,6 +763,10 @@ kubectl get webapp default-app -o yaml
 ## Observability
 
 ### Step 9: Add Custom Metrics
+
+> **What:** Add Custom Metrics.
+> **Why:** This creates the operator scaffold before you implement reconciliation loops and webhooks.
+
 
 ```bash
 # The controller-runtime already exposes metrics
@@ -776,6 +812,10 @@ EOF
 ## Advanced Features
 
 ### Step 10: Add Leader Election
+
+> **What:** Add Leader Election.
+> **Why:** This creates the operator scaffold before you implement reconciliation loops and webhooks.
+
 
 ```bash
 # Leader election is enabled by default in main.go

@@ -53,6 +53,10 @@ Deploy Calico CNI, understand pod networking, and implement zero-trust network p
 
 ### Step 1: Create a Fresh Cluster with Calico
 
+> **What:** Create a Fresh Cluster with Calico.
+> **Why:** This establishes pod networking and policy enforcement before you isolate traffic between tiers.
+
+
 Since KinD uses kindnet by default, we'll create a cluster that disables the default CNI:
 
 ```bash
@@ -88,6 +92,10 @@ calico-workshop-worker3         NotReady   <none>          10s   v1.27.3
 ```
 
 ### Step 2: Install Calico
+
+> **What:** Install Calico.
+> **Why:** This establishes pod networking and policy enforcement before you isolate traffic between tiers.
+
 
 Install the Tigera Calico operator:
 
@@ -129,6 +137,10 @@ kubectl get nodes
 
 ### Step 3: Install calicoctl CLI
 
+> **What:** Install calicoctl CLI.
+> **Why:** This establishes pod networking and policy enforcement before you isolate traffic between tiers.
+
+
 ```bash
 # Download calicoctl
 curl -L https://github.com/projectcalico/calico/releases/download/v3.27.0/calicoctl-linux-amd64 -o calicoctl
@@ -146,6 +158,10 @@ alias calicoctl="kubectl exec -i -n kube-system calicoctl -- /calicoctl"
 ```
 
 ### Step 4: Verify Pod Networking
+
+> **What:** Verify Pod Networking.
+> **Why:** This establishes pod networking and policy enforcement before you isolate traffic between tiers.
+
 
 Deploy test pods:
 
@@ -174,6 +190,10 @@ kubectl exec -n net-test pod-3 -- wget -qO- $POD1_IP:80 | head -3
 ✅ **All should succeed** - no policies yet!
 
 ### Step 5: Create Multi-Tier Application
+
+> **What:** Create Multi-Tier Application.
+> **Why:** This establishes pod networking and policy enforcement before you isolate traffic between tiers.
+
 
 Create namespaces for a 3-tier app:
 
@@ -318,6 +338,10 @@ kubectl wait --for=condition=ready pod --all -n database --timeout=120s
 
 ### Step 6: Test Baseline Connectivity (Before Policies)
 
+> **What:** Test Baseline Connectivity (Before Policies).
+> **Why:** This establishes pod networking and policy enforcement before you isolate traffic between tiers.
+
+
 ```bash
 # Get a frontend pod
 FRONTEND_POD=$(kubectl get pod -n frontend -l app=frontend -o jsonpath='{.items[0].metadata.name}')
@@ -332,6 +356,10 @@ kubectl exec -n frontend $FRONTEND_POD -- nc -zv postgres.database.svc.cluster.l
 ⚠️ **Problem**: Frontend can reach the database directly!
 
 ### Step 7: Implement Default Deny Policy
+
+> **What:** Implement Default Deny Policy.
+> **Why:** This establishes pod networking and policy enforcement before you isolate traffic between tiers.
+
 
 Create default deny policies for each namespace:
 
@@ -378,6 +406,10 @@ kubectl exec -n frontend $FRONTEND_POD -- timeout 5 wget -qO- backend.backend.sv
 ```
 
 ### Step 8: Allow DNS for All Namespaces
+
+> **What:** Allow DNS for All Namespaces.
+> **Why:** This establishes pod networking and policy enforcement before you isolate traffic between tiers.
+
 
 Pods need DNS to resolve service names:
 
@@ -441,6 +473,10 @@ EOF
 
 ### Step 9: Allow Frontend -> Backend Communication
 
+> **What:** Allow Frontend -> Backend Communication.
+> **Why:** This establishes pod networking and policy enforcement before you isolate traffic between tiers.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 # Allow frontend to egress to backend
@@ -500,6 +536,10 @@ kubectl exec -n frontend $FRONTEND_POD -- wget -qO- backend.backend.svc.cluster.
 
 ### Step 10: Allow Backend -> Database Communication
 
+> **What:** Allow Backend -> Database Communication.
+> **Why:** This establishes pod networking and policy enforcement before you isolate traffic between tiers.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 # Allow backend to egress to database
@@ -554,6 +594,10 @@ EOF
 
 ### Step 11: Verify Segmentation
 
+> **What:** Verify Segmentation.
+> **Why:** This establishes pod networking and policy enforcement before you isolate traffic between tiers.
+
+
 ```bash
 BACKEND_POD=$(kubectl get pod -n backend -l app=backend -o jsonpath='{.items[0].metadata.name}')
 
@@ -565,6 +609,10 @@ kubectl exec -n frontend $FRONTEND_POD -- timeout 5 nc -zv postgres.database.svc
 ```
 
 ### Step 12: Monitor with Calico
+
+> **What:** Monitor with Calico.
+> **Why:** This establishes pod networking and policy enforcement before you isolate traffic between tiers.
+
 
 View network policies:
 ```bash

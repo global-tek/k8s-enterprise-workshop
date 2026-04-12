@@ -66,6 +66,10 @@ Install and configure Istio service mesh on Kubernetes, understand Istio archite
 
 ### Step 1: Download and Install istioctl
 
+> **What:** Download and Install istioctl.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
+
 ```bash
 # Download Istio
 export ISTIO_VERSION=1.20.1
@@ -88,6 +92,10 @@ client version: 1.20.1
 
 ### Step 2: Pre-Installation Verification
 
+> **What:** Pre-Installation Verification.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
+
 ```bash
 # Check cluster compatibility
 istioctl experimental precheck
@@ -97,6 +105,10 @@ istioctl experimental precheck
 ```
 
 ### Step 3: Install Istio (Demo Profile)
+
+> **What:** Install Istio (Demo Profile).
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
 
 ```bash
 # Install with demo profile (for learning/testing)
@@ -116,6 +128,10 @@ kubectl wait --for=condition=available --timeout=600s \
 
 ### Step 4: Verify Installation
 
+> **What:** Verify Installation.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
+
 ```bash
 # Check istio-system namespace
 kubectl get pods -n istio-system
@@ -134,6 +150,10 @@ kubectl get  configmap istio -n istio-system -o yaml
 
 ### Step 5: Enable Automatic Sidecar Injection
 
+> **What:** Enable Automatic Sidecar Injection.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
+
 ```bash
 # Label namespace for automatic injection
 kubectl create namespace bookinfo
@@ -144,6 +164,10 @@ kubectl get namespace bookinfo --show-labels
 ```
 
 ### Step 6: Deploy Bookinfo Sample Application
+
+> **What:** Deploy Bookinfo Sample Application.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
 
 ```bash
 # Deploy Bookinfo microservices
@@ -169,6 +193,10 @@ ratings-v1-xxxxx                  2/2     Running
 
 ### Step 7: Verify Sidecar Injection
 
+> **What:** Verify Sidecar Injection.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
+
 ```bash
 # Inspect pod to see sidecar container
 kubectl get pod -n bookinfo $(kubectl get pod -n bookinfo -l app=productpage -o jsonpath='{.items[0].metadata.name}') -o jsonpath='{.spec.containers[*].name}'
@@ -181,6 +209,10 @@ kubectl describe pod -n bookinfo -l app=productpage | grep -A 10 "istio-proxy"
 
 ### Step 8: Create Ingress Gateway
 
+> **What:** Create Ingress Gateway.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
+
 ```bash
 # Apply Istio Gateway and VirtualService
 kubectl apply -f samples/bookinfo/networking/bookinfo-gateway.yaml -n bookinfo
@@ -191,6 +223,10 @@ kubectl get virtualservice -n bookinfo
 ```
 
 ### Step 9: Access Bookinfo Application
+
+> **What:** Access Bookinfo Application.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
 
 ```bash
 # Get ingress gateway external IP
@@ -214,6 +250,10 @@ Open browser to `http:///productpage` or `http://localhost:8080/productpage`
 
 ### Step 10: Generate Traffic
 
+> **What:** Generate Traffic.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
+
 ```bash
 # Generate continuous traffic for observability
 for i in {1..100}; do
@@ -223,6 +263,10 @@ done
 ```
 
 ### Step 11: Install Istio Addons (Observability Tools)
+
+> **What:** Install Istio Addons (Observability Tools).
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
 
 ```bash
 # Install Kiali, Prometheus, Grafana, Jaeger
@@ -237,6 +281,10 @@ kubectl get pods -n istio-system | grep -E "kiali|prometheus|grafana|jaeger"
 ```
 
 ### Step 12: Access Kiali Dashboard
+
+> **What:** Access Kiali Dashboard.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
 
 ```bash
 # Port-forward to Kiali
@@ -254,6 +302,10 @@ In Kiali:
 
 ### Step 13: Access Grafana Dashboards
 
+> **What:** Access Grafana Dashboards.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
+
 ```bash
 # Port-forward to Grafana
 kubectl port-forward -n istio-system svc/grafana 3000:3000 &
@@ -267,6 +319,10 @@ Explore dashboards:
 - **Istio Workload Dashboard**: Per-workload metrics
 
 ### Step 14: Use istioctl for Troubleshooting
+
+> **What:** Use istioctl for Troubleshooting.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
 
 ```bash
 # Analyze mesh for issues
@@ -290,6 +346,10 @@ istioctl proxy-config endpoints $PRODUCTPAGE_POD -n bookinfo
 ```
 
 ### Step 15: Configure Mesh-Wide Settings
+
+> **What:** Configure Mesh-Wide Settings.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
 
 ```bash
 # View default mesh config
@@ -322,6 +382,10 @@ kubectl rollout restart deployment -n bookinfo
 
 ### Step 16: Manual Sidecar Injection
 
+> **What:** Manual Sidecar Injection.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
+
 For namespaces without automatic injection:
 
 ```bash
@@ -336,6 +400,10 @@ cat samples/bookinfo/platform/kube/bookinfo.yaml | istioctl kube-inject -f - | k
 ```
 
 ### Step 17: Upgrade Istio (Canary Method)
+
+> **What:** Upgrade Istio (Canary Method).
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
 
 ```bash
 # Install new version alongside existing
@@ -358,6 +426,10 @@ istioctl uninstall --revision=1-20-1 -y
 ```
 
 ### Step 18: Configure Resource Limits
+
+> **What:** Configure Resource Limits.
+> **Why:** This sets up the Istio control plane and sidecars before you route traffic through the mesh.
+
 
 ```bash
 # Set resource limits for sidecars

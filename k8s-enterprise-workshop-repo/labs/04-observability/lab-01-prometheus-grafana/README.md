@@ -63,6 +63,10 @@ Deploy a complete metrics monitoring stack with Prometheus for metric collection
 
 ### Step 1: Install kube-prometheus-stack
 
+> **What:** Install kube-prometheus-stack.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
+
 ```bash
 # Add Prometheus community Helm repository
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
@@ -86,6 +90,10 @@ kubectl wait --for=condition=ready pod \
 ```
 
 ### Step 2: Verify Installation
+
+> **What:** Verify Installation.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
 
 ```bash
 # Check all monitoring components
@@ -112,6 +120,10 @@ Expected CRDs:
 
 ### Step 3: Access Prometheus UI
 
+> **What:** Access Prometheus UI.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
+
 ```bash
 # Port-forward to Prometheus
 kubectl port-forward -n monitoring svc/kube-prometheus-prometheus 9090:9090 &
@@ -126,6 +138,10 @@ Explore Prometheus UI:
 - **Graph**: Test PromQL queries
 
 ### Step 4: Access Grafana
+
+> **What:** Access Grafana.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
 
 ```bash
 # Port-forward to Grafana
@@ -144,6 +160,10 @@ Pre-installed dashboards:
 - Node Exporter / Nodes
 
 ### Step 5: Explore PromQL Queries
+
+> **What:** Explore PromQL Queries.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
 
 In Prometheus UI (http://localhost:9090), try these queries:
 
@@ -171,6 +191,10 @@ rate(node_disk_io_time_seconds_total[5m])
 ```
 
 ### Step 6: Deploy Sample Application with Metrics
+
+> **What:** Deploy Sample Application with Metrics.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
 
 ```bash
 # Create demo namespace
@@ -227,6 +251,10 @@ kubectl wait --for=condition=ready pod -l app=sample-app -n demo-metrics --timeo
 
 ### Step 7: Create ServiceMonitor
 
+> **What:** Create ServiceMonitor.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: monitoring.coreos.com/v1
@@ -252,6 +280,10 @@ kubectl get servicemonitor -n demo-metrics
 
 ### Step 8: Verify Metrics are Scraped
 
+> **What:** Verify Metrics are Scraped.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
+
 Wait 1-2 minutes, then check in Prometheus:
 
 ```bash
@@ -266,6 +298,10 @@ Wait 1-2 minutes, then check in Prometheus:
 ```
 
 ### Step 9: Create Custom Grafana Dashboard
+
+> **What:** Create Custom Grafana Dashboard.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -319,6 +355,10 @@ Import in Grafana:
 
 ### Step 10: Create PodMonitor
 
+> **What:** Create PodMonitor.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
+
 PodMonitors scrape pods directly (not through Service):
 
 ```bash
@@ -344,6 +384,10 @@ kubectl get podmonitor -n demo-metrics
 ```
 
 ### Step 11: Configure Prometheus Rules
+
+> **What:** Configure Prometheus Rules.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
 
 Create recording and alerting rules:
 
@@ -385,6 +429,10 @@ kubectl get prometheusrule -n demo-metrics
 
 ### Step 12: Generate Traffic to See Metrics
 
+> **What:** Generate Traffic to See Metrics.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
+
 ```bash
 # Port-forward to sample app
 kubectl port-forward -n demo-metrics svc/sample-app 8080:8080 &
@@ -399,6 +447,10 @@ done
 ```
 
 ### Step 13: Configure Metric Retention
+
+> **What:** Configure Metric Retention.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
 
 ```bash
 # View current retention settings
@@ -415,6 +467,10 @@ kubectl exec -n monitoring prometheus-kube-prometheus-prometheus-0 -- \
 ```
 
 ### Step 14: Enable Remote Write (Optional)
+
+> **What:** Enable Remote Write (Optional).
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
 
 For long-term storage or centralized monitoring:
 
@@ -442,6 +498,10 @@ kubectl patch prometheus -n monitoring kube-prometheus-prometheus \
 ```
 
 ### Step 15: Explore Pre-built Dashboards
+
+> **What:** Explore Pre-built Dashboards.
+> **Why:** This sets up metrics collection and dashboards before you query cluster and workload health.
+
 
 In Grafana (http://localhost:3000):
 

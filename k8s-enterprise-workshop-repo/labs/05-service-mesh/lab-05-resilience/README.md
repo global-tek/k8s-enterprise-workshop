@@ -89,6 +89,10 @@ Resilience Layers:
 
 #### Step 1: Inject Network Latency
 
+> **What:** Inject Network Latency.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
+
 ```bash
 # Inject 5s delay to 50% of requests to reviews:v2
 kubectl apply -n bookinfo -f - <<EOF
@@ -122,6 +126,10 @@ EOF
 
 #### Step 2: Test Delay Behavior
 
+> **What:** Test Delay Behavior.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
+
 ```bash
 # Get gateway URL
 export GATEWAY_URL=$(kubectl get svc istio-ingressgateway -n istio-system -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
@@ -145,6 +153,10 @@ done
 ```
 
 #### Step 3: Test Downstream Timeout
+
+> **What:** Test Downstream Timeout.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
 
 ```bash
 # Product page has default timeout of 10s
@@ -177,6 +189,10 @@ curl -s http://$GATEWAY_URL/productpage -b cookies.txt | grep -i "error\|unavail
 
 #### Step 4: Configure Upstream Timeout
 
+> **What:** Configure Upstream Timeout.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
+
 ```bash
 # Set explicit timeout for reviews service
 kubectl apply -n bookinfo -f - <<EOF
@@ -204,6 +220,10 @@ curl -s http://$GATEWAY_URL/productpage | grep -i "reviews"
 ### Part 2: Fault Injection - Errors (20 minutes)
 
 #### Step 5: Inject HTTP Errors
+
+> **What:** Inject HTTP Errors.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
 
 ```bash
 # Inject 500 error to 10% of requests
@@ -236,6 +256,10 @@ done
 ```
 
 #### Step 6: Combine Delay and Error
+
+> **What:** Combine Delay and Error.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
 
 ```bash
 # 50% delay + 10% error
@@ -280,6 +304,10 @@ done
 
 #### Step 7: Monitor Errors in Kiali
 
+> **What:** Monitor Errors in Kiali.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
+
 ```bash
 # Open Kiali
 istioctl dashboard kiali
@@ -295,6 +323,10 @@ istioctl dashboard kiali
 ### Part 3: Retry Policies (15 minutes)
 
 #### Step 8: Configure Retry Logic
+
+> **What:** Configure Retry Logic.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
 
 ```bash
 # Remove fault injection first
@@ -345,6 +377,10 @@ EOF
 
 #### Step 9: Test Retry Behavior
 
+> **What:** Test Retry Behavior.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
+
 ```bash
 # Without retry, ~50% success rate
 # With 3 retries, success rate should be ~87.5% (1 - 0.5^3)
@@ -362,6 +398,10 @@ done
 
 #### Step 10: View Retry Attempts
 
+> **What:** View Retry Attempts.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
+
 ```bash
 # Check Envoy stats for retries
 kubectl exec -n bookinfo $(kubectl get pod -n bookinfo -l app=reviews,version=v2 -o jsonpath='{.items[0].metadata.name}') \
@@ -376,6 +416,10 @@ kubectl exec -n bookinfo $(kubectl get pod -n bookinfo -l app=reviews,version=v2
 ### Part 4: Circuit Breakers (20 minutes)
 
 #### Step 11: Configure Connection Pool
+
+> **What:** Configure Connection Pool.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
 
 ```bash
 # Remove previous configs
@@ -414,6 +458,10 @@ EOF
 
 #### Step 12: Trigger Circuit Breaker
 
+> **What:** Trigger Circuit Breaker.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
+
 ```bash
 # Deploy Fortio load testing tool
 kubectl apply -n bookinfo -f - <<EOF
@@ -446,6 +494,10 @@ kubectl exec -n bookinfo fortio -- fortio load -c 2 -qps 0 -n 100 -loglevel Warn
 
 #### Step 13: Analyze Circuit Breaker Stats
 
+> **What:** Analyze Circuit Breaker Stats.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
+
 ```bash
 # Check Envoy circuit breaker stats
 kubectl exec -n bookinfo $(kubectl get pod -n bookinfo -l app=productpage -o jsonpath='{.items[0].metadata.name}') \
@@ -463,6 +515,10 @@ kubectl exec -n bookinfo $(kubectl get pod -n bookinfo -l app=productpage -o jso
 
 #### Step 14: Monitor in Grafana
 
+> **What:** Monitor in Grafana.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
+
 ```bash
 # Open Grafana Istio Workload dashboard
 istioctl dashboard grafana
@@ -477,6 +533,10 @@ istioctl dashboard grafana
 ### Part 5: Outlier Detection (15 minutes)
 
 #### Step 15: Deploy Unhealthy Instances
+
+> **What:** Deploy Unhealthy Instances.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
 
 ```bash
 # Scale reviews-v2 to 3 replicas
@@ -511,6 +571,10 @@ EOF
 
 #### Step 16: Trigger Outlier Detection
 
+> **What:** Trigger Outlier Detection.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
+
 ```bash
 # Send requests to trigger ejection
 kubectl apply -n bookinfo -f - <<EOF
@@ -535,6 +599,10 @@ kubectl exec -n bookinfo $UNHEALTHY_POD -c reviews -- wget -q -O- http://localho
 
 #### Step 17: Verify Outlier Ejection
 
+> **What:** Verify Outlier Ejection.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
+
 ```bash
 # Check Envoy stats
 kubectl exec -n bookinfo $(kubectl get pod -n bookinfo -l app=productpage -o jsonpath='{.items[0].metadata.name}') \
@@ -556,6 +624,10 @@ kubectl exec -n bookinfo $(kubectl get pod -n bookinfo -l app=productpage -o jso
 ### Part 6: Chaos Engineering (20 minutes)
 
 #### Step 18: Planned Chaos Experiment
+
+> **What:** Planned Chaos Experiment.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
 
 **Hypothesis**: System should remain available when reviews:v2 experiences 50% error rate
 
@@ -627,6 +699,10 @@ kubectl delete virtualservice reviews -n bookinfo
 
 #### Step 19: Cascading Failure Scenario
 
+> **What:** Cascading Failure Scenario.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
+
 ```bash
 # Simulate ratings service outage
 kubectl apply -n bookinfo -f - <<EOF
@@ -664,6 +740,10 @@ istioctl dashboard jaeger
 ```
 
 #### Step 20: Pod Termination Chaos
+
+> **What:** Pod Termination Chaos.
+> **Why:** This adds fault injection and retry controls before you validate failure handling.
+
 
 ```bash
 # Randomly kill pods to test resilience

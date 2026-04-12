@@ -62,6 +62,10 @@ Git Repo ──▶ Sealed Secrets ──▶ ArgoCD ──▶ Unsealed ──▶ 
 
 ### Step 1: Create RBAC Policy with Projects
 
+> **What:** Create RBAC Policy with Projects.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -189,6 +193,10 @@ EOF
 
 ### Step 2: Test RBAC Policies
 
+> **What:** Test RBAC Policies.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
+
 ```bash
 # Create test user accounts
 kubectl create secret generic argocd-local-users -n argocd \
@@ -213,6 +221,10 @@ argocd account can-i sync applications 'production/*'
 ## Exercise 2: Configure SSO Authentication
 
 ### Step 1: Configure OIDC with Keycloak
+
+> **What:** Configure OIDC with Keycloak.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -258,6 +270,10 @@ kubectl rollout restart deployment argocd-server -n argocd
 
 ### Step 2: Configure SAML with Azure AD (Alternative)
 
+> **What:** Configure SAML with Azure AD (Alternative).
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -289,6 +305,10 @@ EOF
 ## Exercise 3: Secure Repository Access
 
 ### Step 1: Configure SSH Key for Private Repositories
+
+> **What:** Configure SSH Key for Private Repositories.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
 
 ```bash
 # Generate deploy key
@@ -327,6 +347,10 @@ kubectl apply -f /tmp/repo-secret.yaml
 
 ### Step 2: Configure Git Repository Credentials Template
 
+> **What:** Configure Git Repository Credentials Template.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -351,6 +375,10 @@ EOF
 
 ### Step 1: Deploy OPA Gatekeeper
 
+> **What:** Deploy OPA Gatekeeper.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
+
 ```bash
 # Install OPA Gatekeeper
 kubectl apply -f \
@@ -364,6 +392,10 @@ kubectl wait --for=condition=ready pod \
 ```
 
 ### Step 2: Create Constraint Templates for ArgoCD
+
+> **What:** Create Constraint Templates for ArgoCD.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -418,6 +450,10 @@ EOF
 
 ### Step 3: Create Policy for Resource Limits
 
+> **What:** Create Policy for Resource Limits.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: templates.gatekeeper.sh/v1
@@ -463,6 +499,10 @@ EOF
 
 ### Step 1: Install Sealed Secrets
 
+> **What:** Install Sealed Secrets.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
+
 ```bash
 # Install Sealed Secrets controller
 kubectl apply -f \
@@ -475,6 +515,10 @@ sudo install -m 755 kubeseal /usr/local/bin/kubeseal
 ```
 
 ### Step 2: Create Sealed Secrets
+
+> **What:** Create Sealed Secrets.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
 
 ```bash
 # Create regular secret (don't commit this!)
@@ -510,6 +554,10 @@ spec:
 ```
 
 ### Step 3: ArgoCD Application with Sealed Secrets
+
+> **What:** ArgoCD Application with Sealed Secrets.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
 
 ```bash
 mkdir -p ~/gitops-sealed-secrets/base
@@ -571,6 +619,10 @@ git push
 
 ### Step 1: Configure ArgoCD Audit Logs
 
+> **What:** Configure ArgoCD Audit Logs.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -592,6 +644,10 @@ kubectl rollout restart deployment argocd-server -n argocd
 ```
 
 ### Step 2: Configure Application Change Audit
+
+> **What:** Configure Application Change Audit.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -622,6 +678,10 @@ EOF
 ```
 
 ### Step 3: Ship Audit Logs to Elasticsearch (Optional)
+
+> **What:** Ship Audit Logs to Elasticsearch (Optional).
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -659,6 +719,10 @@ EOF
 ## Exercise 7: Security Monitoring
 
 ### Step 1: Create Prometheus Rules for Security Events
+
+> **What:** Create Prometheus Rules for Security Events.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -715,6 +779,10 @@ EOF
 ```
 
 ### Step 2: Configure Falco Rules for ArgoCD
+
+> **What:** Configure Falco Rules for ArgoCD.
+> **Why:** This defines access controls and policy boundaries before you delegate GitOps operations.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -

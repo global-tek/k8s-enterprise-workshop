@@ -62,6 +62,10 @@ Configure Resource Quotas and Limit Ranges to manage cluster resource allocation
 
 ### Step 1: Create Test Namespace
 
+> **What:** Create Test Namespace.
+> **Why:** This sets namespace-level resource guardrails before you deploy workloads that need quotas and defaults.
+
+
 ```bash
 # Create namespace
 kubectl create namespace resource-demo
@@ -71,6 +75,10 @@ kubectl config set-context --current --namespace=resource-demo
 ```
 
 ### Step 2: Create ResourceQuota
+
+> **What:** Create ResourceQuota.
+> **Why:** This sets namespace-level resource guardrails before you deploy workloads that need quotas and defaults.
+
 
 ResourceQuota limits aggregate resource consumption per namespace.
 
@@ -128,6 +136,10 @@ services                0     5
 
 ### Step 3: Create LimitRange
 
+> **What:** Create LimitRange.
+> **Why:** This sets namespace-level resource guardrails before you deploy workloads that need quotas and defaults.
+
+
 LimitRange sets default requests/limits and enforces min/max constraints.
 
 ```yaml
@@ -181,6 +193,10 @@ kubectl describe limitrange resource-limits -n resource-demo
 
 ### Step 4: Deploy Application Without Resource Specs
 
+> **What:** Deploy Application Without Resource Specs.
+> **Why:** This sets namespace-level resource guardrails before you deploy workloads that need quotas and defaults.
+
+
 Now that LimitRange is configured, containers without explicit resources get defaults.
 
 ```yaml
@@ -219,6 +235,10 @@ kubectl describe resourcequota compute-quota -n resource-demo
 ```
 
 ### Step 5: Deploy Application With Explicit Resources
+
+> **What:** Deploy Application With Explicit Resources.
+> **Why:** This sets namespace-level resource guardrails before you deploy workloads that need quotas and defaults.
+
 
 ```yaml
 # app-with-resources.yaml
@@ -259,6 +279,10 @@ kubectl describe resourcequota compute-quota -n resource-demo
 ```
 
 ### Step 6: Test Resource Quota Limits
+
+> **What:** Test Resource Quota Limits.
+> **Why:** This sets namespace-level resource guardrails before you deploy workloads that need quotas and defaults.
+
 
 Try to exceed the quota limits.
 
@@ -306,6 +330,10 @@ kubectl describe rs -n resource-demo | grep -A 5 Error
 ```
 
 ### Step 7: Test LimitRange Constraints
+
+> **What:** Test LimitRange Constraints.
+> **Why:** This sets namespace-level resource guardrails before you deploy workloads that need quotas and defaults.
+
 
 Try to create a pod that violates LimitRange constraints.
 
@@ -366,6 +394,10 @@ kubectl apply -f pod-bad-ratio.yaml
 
 ### Step 8: Monitor Resource Usage
 
+> **What:** Monitor Resource Usage.
+> **Why:** This sets namespace-level resource guardrails before you deploy workloads that need quotas and defaults.
+
+
 ```bash
 # View current resource usage
 kubectl top nodes
@@ -379,6 +411,10 @@ kubectl describe resourcequota compute-quota -n resource-demo
 ```
 
 ### Step 9: Create Scoped ResourceQuota
+
+> **What:** Create Scoped ResourceQuota.
+> **Why:** This sets namespace-level resource guardrails before you deploy workloads that need quotas and defaults.
+
 
 Create quotas for different priority classes.
 
@@ -453,6 +489,10 @@ kubectl describe resourcequota high-priority-quota -n resource-demo
 ```
 
 ### Step 10: Resource Cleanup Strategies
+
+> **What:** Resource Cleanup Strategies.
+> **Why:** This sets namespace-level resource guardrails before you deploy workloads that need quotas and defaults.
+
 
 **List all resources in namespace:**
 ```bash

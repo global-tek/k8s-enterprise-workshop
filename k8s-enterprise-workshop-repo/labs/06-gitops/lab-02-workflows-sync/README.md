@@ -70,6 +70,10 @@ Implement comprehensive GitOps workflows with ArgoCD, including sync strategies,
 
 ### Step 1: Prepare Sample Application Repository
 
+> **What:** Prepare Sample Application Repository.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
+
 ```bash
 # Create Git repository structure
 mkdir -p ~/gitops-demo/apps/demo-app
@@ -140,6 +144,10 @@ git push -u origin main
 
 ### Step 2: Create Application with Auto-Sync
 
+> **What:** Create Application with Auto-Sync.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: argoproj.io/v1alpha1
@@ -184,6 +192,10 @@ argocd app wait demo-app-auto-sync --sync --health
 
 ### Step 3: Test Self-Healing
 
+> **What:** Test Self-Healing.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
+
 ```bash
 # Make manual change (should be reverted)
 kubectl scale deployment web-app -n demo --replicas=10
@@ -196,6 +208,10 @@ argocd app get demo-app-auto-sync
 ```
 
 ### Step 4: Test Pruning
+
+> **What:** Test Pruning.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
 
 ```bash
 # Add new resource to Git
@@ -236,6 +252,10 @@ kubectl get configmap app-config -n demo
 ## Exercise 2: Sync Waves and Resource Ordering
 
 ### Step 1: Create Multi-Tier Application with Dependencies
+
+> **What:** Create Multi-Tier Application with Dependencies.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
 
 ```bash
 # Database (Wave 0 - deploys first)
@@ -402,6 +422,10 @@ git push
 
 ### Step 2: Monitor Sync Wave Deployment
 
+> **What:** Monitor Sync Wave Deployment.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
+
 ```bash
 # Watch deployment order
 argocd app sync demo-app-auto-sync --async
@@ -419,6 +443,10 @@ argocd app get demo-app-auto-sync --show-operation
 ## Exercise 3: Sync Hooks (Pre-Sync, Sync, Post-Sync)
 
 ### Step 1: Create Database Migration Hook (Pre-Sync)
+
+> **What:** Create Database Migration Hook (Pre-Sync).
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
 
 ```bash
 cat <<EOF > apps/demo-app/hooks/db-migration.yaml
@@ -477,6 +505,10 @@ EOF
 
 ### Step 2: Create Smoke Test Hook (Post-Sync)
 
+> **What:** Create Smoke Test Hook (Post-Sync).
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
+
 ```bash
 cat <<EOF > apps/demo-app/hooks/smoke-test.yaml
 apiVersion: v1
@@ -512,6 +544,10 @@ git push
 ```
 
 ### Step 3: Create Notification Hook (PostSync)
+
+> **What:** Create Notification Hook (PostSync).
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
 
 ```bash
 cat <<EOF > apps/demo-app/hooks/notify.yaml
@@ -570,6 +606,10 @@ git push
 
 ### Step 1: Sync Only Specific Resources
 
+> **What:** Sync Only Specific Resources.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
+
 ```bash
 # Sync only Deployments
 argocd app sync demo-app-auto-sync \
@@ -582,6 +622,10 @@ argocd app sync demo-app-auto-sync \
 ```
 
 ### Step 2: Ignore Specific Fields
+
+> **What:** Ignore Specific Fields.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -616,6 +660,10 @@ EOF
 
 ### Step 3: Exclude Resources from Sync
 
+> **What:** Exclude Resources from Sync.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
+
 ```bash
 # Add annotation to exclude resource
 cat <<EOF >> apps/demo-app/secret.yaml
@@ -636,6 +684,10 @@ EOF
 ## Exercise 5: Advanced Sync Options
 
 ### Step 1: Server-Side Apply
+
+> **What:** Server-Side Apply.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -665,6 +717,10 @@ EOF
 
 ### Step 2: Replace Resource Strategy
 
+> **What:** Replace Resource Strategy.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
+
 ```bash
 # For resources that can't be updated (e.g., Job, some CRDs)
 cat <<EOF > apps/demo-app/batch-job.yaml
@@ -688,6 +744,10 @@ EOF
 
 ### Step 3: Fail on Shared Resource
 
+> **What:** Fail on Shared Resource.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: argoproj.io/v1alpha1
@@ -708,6 +768,10 @@ EOF
 ## Exercise 6: Sync Notifications
 
 ### Step 1: Configure ArgoCD Notifications
+
+> **What:** Configure ArgoCD Notifications.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
 
 ```bash
 # Install ArgoCD Notifications
@@ -781,6 +845,10 @@ kubectl patch app demo-app-auto-sync -n argocd --type merge -p '
 
 ### Step 1: View Detailed Sync Status
 
+> **What:** View Detailed Sync Status.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
+
 ```bash
 # Get application details
 argocd app get demo-app-auto-sync
@@ -796,6 +864,10 @@ argocd app history demo-app-auto-sync
 ```
 
 ### Step 2: Debug Failed Sync
+
+> **What:** Debug Failed Sync.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
 
 ```bash
 # View application events
@@ -815,6 +887,10 @@ argocd app terminate-op demo-app-auto-sync
 ```
 
 ### Step 3: Debug Resource-Specific Issues
+
+> **What:** Debug Resource-Specific Issues.
+> **Why:** This sets up the sync lifecycle and repo structure before you test hooks and waves.
+
 
 ```bash
 # View specific resource status

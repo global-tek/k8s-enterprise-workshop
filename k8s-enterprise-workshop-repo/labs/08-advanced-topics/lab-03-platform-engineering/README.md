@@ -76,6 +76,10 @@ Build an Internal Developer Platform (IDP) using Backstage, Port, or similar too
 
 ### Step 1: Install Backstage
 
+> **What:** Install Backstage.
+> **Why:** This lays the foundation for an internal developer platform before you add templates and self-service.
+
+
 ```bash
 # Create Backstage app
 npx @backstage/create-app@latest
@@ -139,6 +143,10 @@ EOF
 ```
 
 ### Step 2: Deploy PostgreSQL
+
+> **What:** Deploy PostgreSQL.
+> **Why:** This lays the foundation for an internal developer platform before you add templates and self-service.
+
 
 ```bash
 # Create namespace
@@ -214,6 +222,10 @@ EOF
 ## Software Templates
 
 ### Step 3: Create Service Template
+
+> **What:** Create Service Template.
+> **Why:** This lays the foundation for an internal developer platform before you add templates and self-service.
+
 
 ```bash
 # Create template directory
@@ -563,6 +575,10 @@ EOF
 
 ### Step 4: Add Kubernetes Plugin
 
+> **What:** Add Kubernetes Plugin.
+> **Why:** This lays the foundation for an internal developer platform before you add templates and self-service.
+
+
 ```bash
 # Install Kubernetes plugin
 yarn --cwd packages/app add @backstage/plugin-kubernetes
@@ -606,6 +622,10 @@ EOF
 ## Deploy Backstage
 
 ### Step 5: Build and Deploy to Kubernetes
+
+> **What:** Build and Deploy to Kubernetes.
+> **Why:** This lays the foundation for an internal developer platform before you add templates and self-service.
+
 
 ```bash
 # Build Backstage
@@ -779,6 +799,10 @@ EOF
 ## Testing
 
 ### Step 6: Create Service from Template
+
+> **What:** Create Service from Template.
+> **Why:** This lays the foundation for an internal developer platform before you add templates and self-service.
+
 
 ```bash
 # Access Backstage

@@ -68,6 +68,10 @@ lab-05-business-continuity/
 
 ### Step 1: Install Sloth for SLO Generation
 
+> **What:** Install Sloth for SLO Generation.
+> **Why:** This sets up SLOs, automation, and alerting before you rely on self-healing workflows.
+
+
 ```bash
 # Install Sloth
 kubectl apply -f https://raw.githubusercontent.com/slok/sloth/main/deploy/kubernetes/raw/sloth.yaml
@@ -80,6 +84,10 @@ kubectl create namespace slo-monitoring
 ```
 
 ### Step 2: Define Service Level Objectives
+
+> **What:** Define Service Level Objectives.
+> **Why:** This sets up SLOs, automation, and alerting before you rely on self-healing workflows.
+
 
 ```bash
 # Create SLO definitions
@@ -165,6 +173,10 @@ EOF
 
 ### Step 3: Configure Error Budget Tracking
 
+> **What:** Configure Error Budget Tracking.
+> **Why:** This sets up SLOs, automation, and alerting before you rely on self-healing workflows.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -227,6 +239,10 @@ EOF
 ## Exercise 2: Automated Incident Response (30 minutes)
 
 ### Step 4: Install Robusta for Incident Automation
+
+> **What:** Install Robusta for Incident Automation.
+> **Why:** This sets up SLOs, automation, and alerting before you rely on self-healing workflows.
+
 
 ```bash
 # Install Robusta
@@ -291,6 +307,10 @@ helm install robusta robusta/robusta \
 ```
 
 ### Step 5: Create Automated Runbooks
+
+> **What:** Create Automated Runbooks.
+> **Why:** This sets up SLOs, automation, and alerting before you rely on self-healing workflows.
+
 
 ```bash
 # Install Argo Workflows for runbook automation
@@ -402,6 +422,10 @@ EOF
 
 ### Step 6: Create Auto-Scaling Runbook
 
+> **What:** Create Auto-Scaling Runbook.
+> **Why:** This sets up SLOs, automation, and alerting before you rely on self-healing workflows.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: argoproj.io/v1alpha1
@@ -500,6 +524,10 @@ EOF
 ## Exercise 3: Self-Healing Systems (25 minutes)
 
 ### Step 7: Implement Self-Healing with Custom Operator
+
+> **What:** Implement Self-Healing with Custom Operator.
+> **Why:** This sets up SLOs, automation, and alerting before you rely on self-healing workflows.
+
 
 ```bash
 # Create self-healing operator using kubebuilder pattern
@@ -666,6 +694,10 @@ EOF
 
 ### Step 8: Configure Horizontal Pod Autoscaler (HPA) with Custom Metrics
 
+> **What:** Configure Horizontal Pod Autoscaler (HPA) with Custom Metrics.
+> **Why:** This sets up SLOs, automation, and alerting before you rely on self-healing workflows.
+
+
 ```bash
 # Deploy application with HPA
 cat <<EOF | kubectl apply -f -
@@ -754,6 +786,10 @@ EOF
 ## Exercise 4: Communication and Escalation (20 minutes)
 
 ### Step 9: Configure Alertmanager with Escalation
+
+> **What:** Configure Alertmanager with Escalation.
+> **Why:** This sets up SLOs, automation, and alerting before you rely on self-healing workflows.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -872,6 +908,10 @@ EOF
 ## Exercise 5: Business Continuity Dashboard (20 minutes)
 
 ### Step 10: Create Comprehensive BC Dashboard
+
+> **What:** Create Comprehensive BC Dashboard.
+> **Why:** This sets up SLOs, automation, and alerting before you rely on self-healing workflows.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -

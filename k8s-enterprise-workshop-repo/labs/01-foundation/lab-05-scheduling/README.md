@@ -48,6 +48,10 @@ Master advanced pod scheduling techniques including node affinity, taints, toler
 
 ### Step 1: Label Nodes
 
+> **What:** Label Nodes.
+> **Why:** This prepares node labels and scheduler constraints so placement decisions can be tested intentionally.
+
+
 Label nodes to enable node selection.
 
 ```bash
@@ -74,6 +78,10 @@ kubectl get nodes --show-labels
 ```
 
 ### Step 2: NodeSelector (Simple Node Selection)
+
+> **What:** NodeSelector (Simple Node Selection).
+> **Why:** This prepares node labels and scheduler constraints so placement decisions can be tested intentionally.
+
 
 Deploy pods to specific nodes using nodeSelector.
 
@@ -106,6 +114,10 @@ kubectl get pod pod-on-ssd -o wide
 ```
 
 ### Step 3: Node Affinity (Advanced Node Selection)
+
+> **What:** Node Affinity (Advanced Node Selection).
+> **Why:** This prepares node labels and scheduler constraints so placement decisions can be tested intentionally.
+
 
 Node affinity provides more expressive node selection.
 
@@ -192,6 +204,10 @@ kubectl get pods -o wide
 
 ### Step 4: Taints and Tolerations
 
+> **What:** Taints and Tolerations.
+> **Why:** This prepares node labels and scheduler constraints so placement decisions can be tested intentionally.
+
+
 Taints repel pods; tolerations allow pods to be scheduled on tainted nodes.
 
 **Apply taints to nodes:**
@@ -267,6 +283,10 @@ kubectl taint nodes enterprise-ha-worker3 experimental:PreferNoSchedule-
 
 ### Step 5: Pod Affinity
 
+> **What:** Pod Affinity.
+> **Why:** This prepares node labels and scheduler constraints so placement decisions can be tested intentionally.
+
+
 Pod affinity schedules pods together on the same node/zone.
 
 **Co-locate with other pods:**
@@ -338,6 +358,10 @@ kubectl get pods -o wide -l 'app in (redis,web)'
 ```
 
 ### Step 6: Pod Anti-Affinity
+
+> **What:** Pod Anti-Affinity.
+> **Why:** This prepares node labels and scheduler constraints so placement decisions can be tested intentionally.
+
 
 Pod anti-affinity spreads pods across nodes/zones.
 
@@ -426,6 +450,10 @@ kubectl get pods -o wide -l app=soft-spread
 
 ### Step 7: Topology Spread Constraints
 
+> **What:** Topology Spread Constraints.
+> **Why:** This prepares node labels and scheduler constraints so placement decisions can be tested intentionally.
+
+
 More fine-grained control over pod distribution.
 
 ```yaml
@@ -482,6 +510,10 @@ kubectl get pods -l app=spread-demo -o wide | awk '{print $7}' | sort | uniq -c
 - `whenUnsatisfiable`: `DoNotSchedule` (hard) or `ScheduleAnyway` (soft)
 
 ### Step 8: Priority Classes
+
+> **What:** Priority Classes.
+> **Why:** This prepares node labels and scheduler constraints so placement decisions can be tested intentionally.
+
 
 Priority classes determine pod scheduling order.
 
@@ -595,6 +627,10 @@ kubectl get events --sort-by='.lastTimestamp' | grep -i preempt
 
 ### Step 9: Debugging Scheduling Issues
 
+> **What:** Debugging Scheduling Issues.
+> **Why:** This prepares node labels and scheduler constraints so placement decisions can be tested intentionally.
+
+
 **Check why a pod is not scheduled:**
 ```bash
 # Create a pod that cannot be scheduled
@@ -635,6 +671,10 @@ kubectl logs -n kube-system kube-scheduler-<node-name> --tail=50
 ```
 
 ### Step 10: Combined Scheduling Strategies
+
+> **What:** Combined Scheduling Strategies.
+> **Why:** This prepares node labels and scheduler constraints so placement decisions can be tested intentionally.
+
 
 Deploy a production-like application with multiple constraints.
 

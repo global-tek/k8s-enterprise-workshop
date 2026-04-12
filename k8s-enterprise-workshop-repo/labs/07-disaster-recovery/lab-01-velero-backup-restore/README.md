@@ -58,6 +58,10 @@ lab-01-velero-backup-restore/
 
 ### Step 1: Set Up MinIO for Local Testing
 
+> **What:** Set Up MinIO for Local Testing.
+> **Why:** This sets up backup storage and Velero before you capture and restore resources.
+
+
 ```bash
 # Deploy MinIO as local S3-compatible storage
 cat <<EOF | kubectl apply -f -
@@ -149,6 +153,10 @@ kubectl run minio-client --rm -it --restart=Never \
 
 ### Step 2: Install Velero
 
+> **What:** Install Velero.
+> **Why:** This sets up backup storage and Velero before you capture and restore resources.
+
+
 ```bash
 # Download Velero CLI
 wget https://github.com/vmware-tanzu/velero/releases/download/v1.12.0/velero-v1.12.0-linux-amd64.tar.gz
@@ -183,6 +191,10 @@ kubectl get pods -n velero
 ```
 
 ### Step 3: Configure AWS S3 for Production (Optional)
+
+> **What:** Configure AWS S3 for Production (Optional).
+> **Why:** This sets up backup storage and Velero before you capture and restore resources.
+
 
 ```bash
 # For production, use AWS S3
@@ -238,6 +250,10 @@ aws iam create-policy --policy-name VeleroBackupPolicy --policy-document file://
 ## Exercise 2: Create Backups (25 minutes)
 
 ### Step 4: Deploy Sample Application
+
+> **What:** Deploy Sample Application.
+> **Why:** This sets up backup storage and Velero before you capture and restore resources.
+
 
 ```bash
 # Create namespace with sample app
@@ -343,6 +359,10 @@ kubectl exec -n demo-app deployment/mysql -- mysql -uroot -prootpassword123 -e "
 
 ### Step 5: Create On-Demand Backup
 
+> **What:** Create On-Demand Backup.
+> **Why:** This sets up backup storage and Velero before you capture and restore resources.
+
+
 ```bash
 # Backup entire namespace
 velero backup create demo-app-backup \
@@ -360,6 +380,10 @@ velero backup logs demo-app-backup
 ```
 
 ### Step 6: Create Scheduled Backups
+
+> **What:** Create Scheduled Backups.
+> **Why:** This sets up backup storage and Velero before you capture and restore resources.
+
 
 ```bash
 # Create daily backup schedule
@@ -406,6 +430,10 @@ velero backup create --from-schedule daily-backup
 
 ### Step 7: Backup with Pre/Post Hooks
 
+> **What:** Backup with Pre/Post Hooks.
+> **Why:** This sets up backup storage and Velero before you capture and restore resources.
+
+
 ```bash
 # Add backup hooks to MySQL deployment
 cat <<EOF | kubectl apply -f -
@@ -443,6 +471,10 @@ velero backup logs mysql-consistent-backup | grep -i hook
 
 ### Step 8: Simulate Disaster and Restore
 
+> **What:** Simulate Disaster and Restore.
+> **Why:** This sets up backup storage and Velero before you capture and restore resources.
+
+
 ```bash
 # Simulate disaster - delete namespace
 kubectl delete namespace demo-app --wait=true
@@ -466,6 +498,10 @@ kubectl exec -n demo-app deployment/mysql -- mysql -uroot -prootpassword123 -e "
 
 ### Step 9: Partial Restore
 
+> **What:** Partial Restore.
+> **Why:** This sets up backup storage and Velero before you capture and restore resources.
+
+
 ```bash
 # Restore only specific resources
 velero restore create partial-restore \
@@ -484,6 +520,10 @@ velero restore create namespace-mapping \
 ```
 
 ### Step 10: Cross-Cluster Migration
+
+> **What:** Cross-Cluster Migration.
+> **Why:** This sets up backup storage and Velero before you capture and restore resources.
+
 
 ```bash
 # On source cluster: Create backup
@@ -515,6 +555,10 @@ kubectl get all -n demo-app
 ## Exercise 4: Advanced Backup Strategies (20 minutes)
 
 ### Step 11: Backup with Filters
+
+> **What:** Backup with Filters.
+> **Why:** This sets up backup storage and Velero before you capture and restore resources.
+
 
 ```bash
 # Backup excluding certain resources
@@ -559,6 +603,10 @@ EOF
 ```
 
 ### Step 12: Backup Monitoring
+
+> **What:** Backup Monitoring.
+> **Why:** This sets up backup storage and Velero before you capture and restore resources.
+
 
 ```bash
 # Create ServiceMonitor for Prometheus

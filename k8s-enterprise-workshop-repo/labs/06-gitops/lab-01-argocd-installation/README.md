@@ -68,6 +68,10 @@ Git Repository                ArgoCD Components
 
 ### Step 1: Create ArgoCD Namespace
 
+> **What:** Create ArgoCD Namespace.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
+
 ```bash
 # Create dedicated namespace
 kubectl create namespace argocd
@@ -79,6 +83,10 @@ kubectl label namespace argocd \
 ```
 
 ### Step 2: Install ArgoCD Core Components
+
+> **What:** Install ArgoCD Core Components.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 ```bash
 # Install using official manifests
@@ -108,6 +116,10 @@ argocd-server-...                     1/1     Running   0          2m
 ```
 
 ### Step 3: Access ArgoCD UI
+
+> **What:** Access ArgoCD UI.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 **Option 1: Port Forward (Development)**
 
@@ -164,6 +176,10 @@ EOF
 
 ### Step 1: Install ArgoCD CLI
 
+> **What:** Install ArgoCD CLI.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
+
 ```bash
 # macOS
 brew install argocd
@@ -178,6 +194,10 @@ argocd version
 ```
 
 ### Step 2: Login via CLI
+
+> **What:** Login via CLI.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 ```bash
 # Login (with port-forward)
@@ -203,6 +223,10 @@ argocd cluster list
 ## Exercise 3: Configure Authentication
 
 ### Step 1: Configure SSO with Dex (Optional)
+
+> **What:** Configure SSO with Dex (Optional).
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -239,6 +263,10 @@ EOF
 ```
 
 ### Step 2: Configure RBAC
+
+> **What:** Configure RBAC.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -278,6 +306,10 @@ EOF
 
 ### Step 1: Add Git Repository via HTTPS
 
+> **What:** Add Git Repository via HTTPS.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
+
 ```bash
 # Add public repository
 argocd repo add https://github.com/argoproj/argocd-example-apps.git
@@ -292,6 +324,10 @@ argocd repo list
 ```
 
 ### Step 2: Add Git Repository via SSH
+
+> **What:** Add Git Repository via SSH.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 ```bash
 # Generate SSH key (if needed)
@@ -314,6 +350,10 @@ kubectl label secret argocd-repo-creds \
 
 ### Step 3: Add Helm Repository
 
+> **What:** Add Helm Repository.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
+
 ```bash
 # Add Helm repository
 argocd repo add https://charts.bitnami.com/bitnami \
@@ -331,6 +371,10 @@ argocd repo add https://charts.example.com \
 ## Exercise 5: Create ArgoCD Project
 
 ### Step 1: Create Development Project
+
+> **What:** Create Development Project.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -378,6 +422,10 @@ EOF
 ```
 
 ### Step 2: Create Production Project with Restrictions
+
+> **What:** Create Production Project with Restrictions.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -429,6 +477,10 @@ EOF
 
 ### Step 1: Create Application via CLI
 
+> **What:** Create Application via CLI.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
+
 ```bash
 # Create guestbook application
 argocd app create guestbook \
@@ -452,6 +504,10 @@ argocd app wait guestbook --sync
 ```
 
 ### Step 2: Create Application via Manifest
+
+> **What:** Create Application via Manifest.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -492,6 +548,10 @@ EOF
 ```
 
 ### Step 3: Create Helm Application
+
+> **What:** Create Helm Application.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -535,6 +595,10 @@ EOF
 
 ### Step 4: Create Kustomize Application
 
+> **What:** Create Kustomize Application.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: argoproj.io/v1alpha1
@@ -571,6 +635,10 @@ EOF
 
 ### Step 1: Automated Sync with Prune and Self-Heal
 
+> **What:** Automated Sync with Prune and Self-Heal.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
+
 ```bash
 # Update existing application
 argocd app set guestbook \
@@ -594,6 +662,10 @@ kubectl patch application guestbook -n argocd --type merge -p '
 ```
 
 ### Step 2: Manual Sync with Approval
+
+> **What:** Manual Sync with Approval.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -630,6 +702,10 @@ EOF
 ```
 
 ### Step 3: Selective Sync
+
+> **What:** Selective Sync.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -672,6 +748,10 @@ EOF
 
 ### Step 1: Custom Health Check
 
+> **What:** Custom Health Check.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -706,6 +786,10 @@ EOF
 ```
 
 ### Step 2: Resource Actions
+
+> **What:** Resource Actions.
+> **Why:** This brings up the ArgoCD control plane before you define applications and projects.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -

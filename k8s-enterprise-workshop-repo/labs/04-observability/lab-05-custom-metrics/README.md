@@ -76,6 +76,10 @@ Master advanced Prometheus monitoring by creating ServiceMonitors, PodMonitors, 
 
 ### Step 1: Create Application with Custom Metrics
 
+> **What:** Create Application with Custom Metrics.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
+
 Deploy Python Flask app with Prometheus client library:
 
 ```bash
@@ -249,6 +253,10 @@ kubectl wait --for=condition=ready pod \
 
 ### Step 2: Create ServiceMonitor
 
+> **What:** Create ServiceMonitor.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: monitoring.coreos.com/v1
@@ -283,6 +291,10 @@ kubectl get servicemonitor -n custom-metrics-demo
 
 ### Step 3: Verify Metrics Are Scraped
 
+> **What:** Verify Metrics Are Scraped.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
+
 ```bash
 # Wait 1-2 minutes for scraping to start
 
@@ -298,6 +310,10 @@ curl -s 'http://localhost:9090/api/v1/query?query=http_requests_total' | jq '.da
 ```
 
 ### Step 4: Generate Traffic to See Metrics
+
+> **What:** Generate Traffic to See Metrics.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
 
 ```bash
 # Port-forward to application
@@ -325,6 +341,10 @@ sum(rate(business_transactions_total[5m]))
 ```
 
 ### Step 5: Create Custom Exporter for External System
+
+> **What:** Create Custom Exporter for External System.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
 
 Example: Monitor a database that doesn't have native Prometheus metrics:
 
@@ -439,6 +459,10 @@ kubectl wait --for=condition=ready pod -l app=db-exporter -n custom-metrics-demo
 
 ### Step 6: Create PodMonitor for Direct Pod Scraping
 
+> **What:** Create PodMonitor for Direct Pod Scraping.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
+
 PodMonitor scrapes pods directly, useful when no Service exists:
 
 ```bash
@@ -467,6 +491,10 @@ EOF
 ```
 
 ### Step 7: Implement RED Metrics Pattern
+
+> **What:** Implement RED Metrics Pattern.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
 
 Create recording rules for Rate, Errors, Duration:
 
@@ -541,6 +569,10 @@ job:http_requests_error_ratio:rate5m
 
 ### Step 8: Configure Metric Relabeling
 
+> **What:** Configure Metric Relabeling.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
+
 Advanced relabeling to control metric ingestion:
 
 ```bash
@@ -591,6 +623,10 @@ EOF
 
 ### Step 9: Monitor Business Metrics
 
+> **What:** Monitor Business Metrics.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
+
 Create dashboard-friendly business KPIs:
 
 ```bash
@@ -628,6 +664,10 @@ EOF
 
 ### Step 10: Federate Metrics Across Clusters
 
+> **What:** Federate Metrics Across Clusters.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
+
 For multi-cluster setups:
 
 ```bash
@@ -657,6 +697,10 @@ EOF
 
 ### Step 11: Troubleshoot ServiceMonitor
 
+> **What:** Troubleshoot ServiceMonitor.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
+
 ```bash
 # Check if ServiceMonitor is selected by Prometheus
 kubectl get prometheus -n monitoring kube-prometheus-prometheus -o yaml | \
@@ -678,6 +722,10 @@ kubectl logs -n monitoring -l app.kubernetes.io/name=prometheus-operator --tail=
 ```
 
 ### Step 12: Optimize Scrape Performance
+
+> **What:** Optimize Scrape Performance.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
 
 ```bash
 # Configure scrape limits
@@ -706,6 +754,10 @@ EOF
 ```
 
 ### Step 13: Create Metrics-Based HPA
+
+> **What:** Create Metrics-Based HPA.
+> **Why:** This makes application-specific metrics discoverable before Prometheus scrapes them.
+
 
 Use custom metrics for autoscaling:
 

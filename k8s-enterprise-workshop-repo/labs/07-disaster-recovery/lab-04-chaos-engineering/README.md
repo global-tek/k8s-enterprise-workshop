@@ -70,6 +70,10 @@ lab-04-chaos-engineering/
 
 ### Step 1: Install Chaos Mesh
 
+> **What:** Install Chaos Mesh.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
+
 ```bash
 # Add Chaos Mesh Helm repository
 helm repo add chaos-mesh https://charts.chaos-mesh.org
@@ -103,6 +107,10 @@ echo "Chaos Mesh Dashboard: http://localhost:2333"
 ```
 
 ### Step 2: Deploy Sample Application
+
+> **What:** Deploy Sample Application.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
 
 ```bash
 # Create namespace for chaos experiments
@@ -212,6 +220,10 @@ kubectl wait --for=condition=available deployment \
 
 ### Step 3: Pod Kill Experiment
 
+> **What:** Pod Kill Experiment.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
+
 ```bash
 # Kill random pods to test resilience
 cat <<EOF | kubectl apply -f -
@@ -245,6 +257,10 @@ kubectl get events -n chaos-demo --sort-by='.lastTimestamp'
 
 ### Step 4: Pod Failure Experiment
 
+> **What:** Pod Failure Experiment.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
+
 ```bash
 # Make pods fail (containers crash)
 cat <<EOF | kubectl apply -f -
@@ -273,6 +289,10 @@ kubectl get pods -n chaos-demo -l app=backend-api -w
 
 ### Step 5: Container Kill Experiment
 
+> **What:** Container Kill Experiment.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
+
 ```bash
 # Kill specific container in pods
 cat <<EOF | kubectl apply -f -
@@ -298,6 +318,10 @@ EOF
 ## Exercise 3: Network Chaos Experiments (25 minutes)
 
 ### Step 6: Network Delay
+
+> **What:** Network Delay.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
 
 ```bash
 # Add network latency
@@ -338,6 +362,10 @@ kubectl run -n chaos-demo test-pod --rm -it --restart=Never \
 
 ### Step 7: Network Packet Loss
 
+> **What:** Network Packet Loss.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
+
 ```bash
 # Simulate packet loss
 cat <<EOF | kubectl apply -f -
@@ -374,6 +402,10 @@ kubectl logs -n chaos-demo -l app=web-app --tail=50
 
 ### Step 8: Network Partition
 
+> **What:** Network Partition.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
+
 ```bash
 # Create network partition (split brain scenario)
 cat <<EOF | kubectl apply -f -
@@ -408,6 +440,10 @@ kubectl exec -n chaos-demo deployment/web-app -- \
 
 ### Step 9: Bandwidth Limitation
 
+> **What:** Bandwidth Limitation.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
+
 ```bash
 # Limit network bandwidth
 cat <<EOF | kubectl apply -f -
@@ -436,6 +472,10 @@ EOF
 
 ### Step 10: CPU Stress
 
+> **What:** CPU Stress.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
+
 ```bash
 # Stress CPU resources
 cat <<EOF | kubectl apply -f -
@@ -463,6 +503,10 @@ kubectl top pods -n chaos-demo -l app=web-app
 ```
 
 ### Step 11: Memory Stress
+
+> **What:** Memory Stress.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
 
 ```bash
 # Stress memory resources
@@ -495,6 +539,10 @@ kubectl get events -n chaos-demo | grep OOM
 
 ### Step 12: I/O Chaos (Disk Failure)
 
+> **What:** I/O Chaos (Disk Failure).
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
+
 ```bash
 # Simulate disk I/O errors
 cat <<EOF | kubectl apply -f -
@@ -523,6 +571,10 @@ EOF
 
 ### Step 13: Clock Skew Experiment
 
+> **What:** Clock Skew Experiment.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
+
 ```bash
 # Simulate clock skew for testing time-sensitive logic
 cat <<EOF | kubectl apply -f -
@@ -549,6 +601,10 @@ kubectl exec -n chaos-demo deployment/backend-api -- date
 ```
 
 ### Step 14: Combine Multiple Chaos Types (Chaos Workflow)
+
+> **What:** Combine Multiple Chaos Types (Chaos Workflow).
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
 
 ```bash
 # Install Argo Workflows for chaos orchestration
@@ -681,6 +737,10 @@ kubectl get workflows -n chaos-demo -w
 
 ### Step 15: Scheduled Chaos for Continuous Testing
 
+> **What:** Scheduled Chaos for Continuous Testing.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
+
 ```bash
 # Create scheduled chaos experiment
 cat <<EOF | kubectl apply -f -
@@ -732,6 +792,10 @@ kubectl get schedules -n chaos-demo
 ## Exercise 6: Observability and Reporting (20 minutes)
 
 ### Step 16: Create Chaos Dashboard
+
+> **What:** Create Chaos Dashboard.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -793,6 +857,10 @@ EOF
 ```
 
 ### Step 17: Configure Alerts
+
+> **What:** Configure Alerts.
+> **Why:** This injects controlled failures before you trust recovery behavior.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -

@@ -62,6 +62,10 @@ lab-03-high-availability/
 
 ### Step 1: Verify Multi-Zone Setup
 
+> **What:** Verify Multi-Zone Setup.
+> **Why:** This adds zone spread and workload budgets before you test service continuity.
+
+
 ```bash
 # Check node distribution across zones
 kubectl get nodes -L topology.kubernetes.io/zone
@@ -82,6 +86,10 @@ kubectl get nodes -L topology.kubernetes.io/zone -L topology.kubernetes.io/regio
 ```
 
 ### Step 2: Deploy Application with Zone Distribution
+
+> **What:** Deploy Application with Zone Distribution.
+> **Why:** This adds zone spread and workload budgets before you test service continuity.
+
 
 ```bash
 # Create namespace
@@ -182,6 +190,10 @@ kubectl get pods -n ha-demo -o wide \
 
 ### Step 3: Configure Pod Disruption Budgets
 
+> **What:** Configure Pod Disruption Budgets.
+> **Why:** This adds zone spread and workload budgets before you test service continuity.
+
+
 ```bash
 # Create PDB to ensure minimum availability during disruptions
 cat <<EOF | kubectl apply -f -
@@ -229,6 +241,10 @@ kubectl drain node-1 --ignore-daemonsets --delete-emptydir-data --dry-run=client
 ```
 
 ### Step 4: Test Controlled Disruption
+
+> **What:** Test Controlled Disruption.
+> **Why:** This adds zone spread and workload budgets before you test service continuity.
+
 
 ```bash
 # Deploy test application with PDB
@@ -280,6 +296,10 @@ kubectl get pdb pdb-test -n ha-demo -w
 ## Exercise 3: Stateful Workload HA (30 minutes)
 
 ### Step 5: Deploy HA PostgreSQL with Patroni
+
+> **What:** Deploy HA PostgreSQL with Patroni.
+> **Why:** This adds zone spread and workload budgets before you test service continuity.
+
 
 ```bash
 # Install Patroni operator for PostgreSQL HA
@@ -396,6 +416,10 @@ kubectl get pods -n ha-demo -l application=spilo -w
 
 ### Step 6: Deploy HA Redis with Sentinel
 
+> **What:** Deploy HA Redis with Sentinel.
+> **Why:** This adds zone spread and workload budgets before you test service continuity.
+
+
 ```bash
 # Deploy Redis with Sentinel for HA
 helm repo add bitnami https://charts.bitnami.com/bitnami
@@ -436,6 +460,10 @@ kubectl logs -n ha-demo -l app.kubernetes.io/component=sentinel -f --tail=50
 ## Exercise 4: Advanced Health Checks (20 minutes)
 
 ### Step 7: Implement Comprehensive Health Checks
+
+> **What:** Implement Comprehensive Health Checks.
+> **Why:** This adds zone spread and workload budgets before you test service continuity.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -565,6 +593,10 @@ EOF
 
 ### Step 8: Configure gRPC Health Checks
 
+> **What:** Configure gRPC Health Checks.
+> **Why:** This adds zone spread and workload budgets before you test service continuity.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: apps/v1
@@ -609,6 +641,10 @@ EOF
 ## Exercise 5: Control Plane HA (25 minutes)
 
 ### Step 9: Configure HA etcd Cluster
+
+> **What:** Configure HA etcd Cluster.
+> **Why:** This adds zone spread and workload budgets before you test service continuity.
+
 
 ```bash
 # Deploy external etcd cluster for control plane HA
@@ -725,6 +761,10 @@ kubectl exec -n kube-system etcd-0 -- etcdctl \
 ```
 
 ### Step 10: Deploy HA Load Balancer
+
+> **What:** Deploy HA Load Balancer.
+> **Why:** This adds zone spread and workload budgets before you test service continuity.
+
 
 ```bash
 # Deploy HAProxy for API server load balancing

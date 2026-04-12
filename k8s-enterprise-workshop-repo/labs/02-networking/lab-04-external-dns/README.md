@@ -55,6 +55,10 @@ This section uses CoreDNS for local testing without cloud provider.
 
 ### Step 1: Deploy CoreDNS for Testing
 
+> **What:** Deploy CoreDNS for Testing.
+> **Why:** This automates DNS record management before you publish Services and Ingresses through hostnames.
+
+
 ```bash
 kubectl create namespace external-dns-test
 
@@ -136,6 +140,10 @@ EOF
 
 ### Step 2: Install External DNS (CoreDNS Provider)
 
+> **What:** Install External DNS (CoreDNS Provider).
+> **Why:** This automates DNS record management before you publish Services and Ingresses through hostnames.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -210,6 +218,10 @@ EOF
 
 ### Step 3: Create Test Service with DNS Annotation
 
+> **What:** Create Test Service with DNS Annotation.
+> **Why:** This automates DNS record management before you publish Services and Ingresses through hostnames.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: apps/v1
@@ -252,6 +264,10 @@ EOF
 
 ### Step 4: Verify DNS Record Creation
 
+> **What:** Verify DNS Record Creation.
+> **Why:** This automates DNS record management before you publish Services and Ingresses through hostnames.
+
+
 ```bash
 # Watch External DNS logs
 kubectl logs -n external-dns-test -l app=external-dns -f
@@ -268,6 +284,10 @@ You should see an A record for `webapp.workshop.local`!
 
 ### Step 5: Test DNS Resolution
 
+> **What:** Test DNS Resolution.
+> **Why:** This automates DNS record management before you publish Services and Ingresses through hostnames.
+
+
 Update your local DNS or use dig:
 
 ```bash
@@ -279,6 +299,10 @@ kubectl run -it --rm debug --image=busybox --restart=Never -- nslookup webapp.wo
 ```
 
 ### Step 6: Create Ingress with Automatic DNS
+
+> **What:** Create Ingress with Automatic DNS.
+> **Why:** This automates DNS record management before you publish Services and Ingresses through hostnames.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -315,6 +339,10 @@ For production use with AWS:
 
 ### Step 7: Configure AWS Credentials
 
+> **What:** Configure AWS Credentials.
+> **Why:** This automates DNS record management before you publish Services and Ingresses through hostnames.
+
+
 ```bash
 # Create AWS credentials secret
 kubectl create secret generic external-dns-aws \
@@ -324,6 +352,10 @@ kubectl create secret generic external-dns-aws \
 ```
 
 ### Step 8: Deploy External DNS for AWS Route53
+
+> **What:** Deploy External DNS for AWS Route53.
+> **Why:** This automates DNS record management before you publish Services and Ingresses through hostnames.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -373,6 +405,10 @@ EOF
 
 ### Step 9: Create Service with Real Domain
 
+> **What:** Create Service with Real Domain.
+> **Why:** This automates DNS record management before you publish Services and Ingresses through hostnames.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -397,6 +433,10 @@ External DNS will create an A record in Route53 pointing to the LoadBalancer IP!
 
 ### Step 10: Advanced Annotations
 
+> **What:** Advanced Annotations.
+> **Why:** This automates DNS record management before you publish Services and Ingresses through hostnames.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -418,6 +458,10 @@ EOF
 ```
 
 ### Step 11: Monitor and Verify
+
+> **What:** Monitor and Verify.
+> **Why:** This automates DNS record management before you publish Services and Ingresses through hostnames.
+
 
 ```bash
 # Check External DNS events

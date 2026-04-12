@@ -71,6 +71,10 @@ dev (auto-sync) → staging (manual) → production (manual + approval)
 
 ### Step 1: Create Base Application
 
+> **What:** Create Base Application.
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
+
 ```bash
 mkdir -p ~/gitops-multi-env/{base,overlays/{dev,staging,production}}
 cd ~/gitops-multi-env
@@ -152,6 +156,10 @@ EOF
 ```
 
 ### Step 2: Create Development Overlay
+
+> **What:** Create Development Overlay.
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
 
 ```bash
 # Development namespace
@@ -236,6 +244,10 @@ EOF
 ```
 
 ### Step 3: Create Staging Overlay
+
+> **What:** Create Staging Overlay.
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
 
 ```bash
 # Staging namespace
@@ -334,6 +346,10 @@ EOF
 ```
 
 ### Step 4: Create Production Overlay
+
+> **What:** Create Production Overlay.
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
 
 ```bash
 # Production namespace
@@ -523,6 +539,10 @@ git push
 
 ### Step 1: Development Application (Auto-Sync)
 
+> **What:** Development Application (Auto-Sync).
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: argoproj.io/v1alpha1
@@ -560,6 +580,10 @@ EOF
 
 ### Step 2: Staging Application (Manual Sync)
 
+> **What:** Staging Application (Manual Sync).
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: argoproj.io/v1alpha1
@@ -595,6 +619,10 @@ EOF
 ```
 
 ### Step 3: Production Application (Manual Sync with Sync Window)
+
+> **What:** Production Application (Manual Sync with Sync Window).
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -638,6 +666,10 @@ EOF
 ## Exercise 3: Helm-Based Multi-Environment Setup
 
 ### Step 1: Create Helm Chart Structure
+
+> **What:** Create Helm Chart Structure.
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
 
 ```bash
 mkdir -p ~/gitops-helm-multi-env/{chart,environments}
@@ -685,6 +717,10 @@ EOF
 ```
 
 ### Step 2: Create Environment-Specific Values
+
+> **What:** Create Environment-Specific Values.
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
 
 ```bash
 # Development values
@@ -838,6 +874,10 @@ git push
 
 ### Step 3: Create ArgoCD Applications for Helm
 
+> **What:** Create ArgoCD Applications for Helm.
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
+
 ```bash
 # Dev Helm application
 cat <<EOF | kubectl apply -f -
@@ -910,6 +950,10 @@ EOF
 
 ### Step 1: Promote from Dev to Staging
 
+> **What:** Promote from Dev to Staging.
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
+
 ```bash
 # Tag dev build when ready for staging
 IMAGE_TAG="v1.0.0-rc1"
@@ -927,6 +971,10 @@ argocd app wait myapp-staging --health
 ```
 
 ### Step 2: Promote from Staging to Production
+
+> **What:** Promote from Staging to Production.
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
 
 ```bash
 # After staging validation, promote to production
@@ -951,6 +999,10 @@ argocd app wait myapp-production --health
 ## Exercise 5: Environment Isolation and RBAC
 
 ### Step 1: Create Environment-Specific Projects
+
+> **What:** Create Environment-Specific Projects.
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
 
 ```bash
 # Development project - permissive
@@ -1044,6 +1096,10 @@ EOF
 ```
 
 ### Step 2: Configure Environment-Specific RBAC
+
+> **What:** Configure Environment-Specific RBAC.
+> **Why:** This creates base manifests and overlays before you promote changes across environments.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -

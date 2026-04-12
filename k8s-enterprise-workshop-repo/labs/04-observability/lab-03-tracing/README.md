@@ -83,6 +83,10 @@ Deploy Jaeger for distributed tracing to track requests across microservices, an
 
 ### Step 1: Install Jaeger Operator
 
+> **What:** Install Jaeger Operator.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
+
 ```bash
 # Create namespace
 kubectl create namespace observability
@@ -98,6 +102,10 @@ kubectl wait --for=condition=ready pod \
 ```
 
 ### Step 2: Deploy Elasticsearch for Storage
+
+> **What:** Deploy Elasticsearch for Storage.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
 
 ```bash
 # For production, use Elasticsearch for trace storage
@@ -163,6 +171,10 @@ kubectl wait --for=condition=ready pod \
 
 ### Step 3: Deploy Jaeger with Production Strategy
 
+> **What:** Deploy Jaeger with Production Strategy.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: jaegertracing.io/v1
@@ -211,6 +223,10 @@ kubectl wait --for=condition=ready pod \
 
 ### Step 4: Verify Jaeger Installation
 
+> **What:** Verify Jaeger Installation.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
+
 ```bash
 # Check all Jaeger components
 kubectl get pods -n observability
@@ -226,6 +242,10 @@ kubectl get svc -n observability | grep jaeger
 
 ### Step 5: Access Jaeger UI
 
+> **What:** Access Jaeger UI.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
+
 ```bash
 # Port-forward to Jaeger Query (UI)
 kubectl port-forward -n observability svc/jaeger-prod-query 16686:16686 &
@@ -236,6 +256,10 @@ echo "Jaeger UI: http://localhost:16686"
 Open browser to http://localhost:16686
 
 ### Step 6: Deploy HotROD Demo Application
+
+> **What:** Deploy HotROD Demo Application.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
 
 HotROD is Jaeger's demo app showcasing distributed tracing:
 
@@ -298,6 +322,10 @@ kubectl wait --for=condition=ready pod -l app=hotrod -n hotrod --timeout=120s
 
 ### Step 7: Generate Traces
 
+> **What:** Generate Traces.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
+
 ```bash
 # Port-forward to HotROD
 kubectl port-forward -n hotrod svc/hotrod 8080:8080 &
@@ -314,6 +342,10 @@ done
 
 ### Step 8: Analyze Traces in Jaeger UI
 
+> **What:** Analyze Traces in Jaeger UI.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
+
 Go to http://localhost:16686:
 
 1. **Service dropdown**: Select `frontend`
@@ -327,6 +359,10 @@ Observe:
 - **Tags and logs**: Metadata attached to spans
 
 ### Step 9: Deploy Custom Microservices Application
+
+> **What:** Deploy Custom Microservices Application.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
 
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -585,6 +621,10 @@ kubectl wait --for=condition=ready pod -l app=frontend -n microservices-demo --t
 
 ### Step 10: Generate Custom Application Traces
 
+> **What:** Generate Custom Application Traces.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
+
 ```bash
 # Port-forward to frontend
 kubectl port-forward -n microservices-demo svc/frontend 8081:5000 &
@@ -603,6 +643,10 @@ View traces in Jaeger UI:
 - Observe error spans with tags
 
 ### Step 11: Configure Sampling Strategies
+
+> **What:** Configure Sampling Strategies.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
 
 ```bash
 # Create sampling configuration
@@ -656,6 +700,10 @@ Sampling strategies:
 
 ### Step 12: Service Dependency Graph
 
+> **What:** Service Dependency Graph.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
+
 In Jaeger UI:
 
 1. Click **Dependencies** (System Architecture tab)
@@ -665,6 +713,10 @@ In Jaeger UI:
    - Error rates
 
 ### Step 13: Query Traces by Tags
+
+> **What:** Query Traces by Tags.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
 
 In Jaeger UI **Search** page:
 
@@ -679,12 +731,20 @@ This finds slow or failing requests.
 
 ### Step 14: Trace Comparison
 
+> **What:** Trace Comparison.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
+
 1. Find a slow trace
 2. Click "Compare" button
 3. Select a faster trace
 4. View side-by-side comparison highlighting differences
 
 ### Step 15: Export Traces via API
+
+> **What:** Export Traces via API.
+> **Why:** This brings up trace storage and query paths before you analyze request flow across services.
+
 
 ```bash
 # Get trace by ID

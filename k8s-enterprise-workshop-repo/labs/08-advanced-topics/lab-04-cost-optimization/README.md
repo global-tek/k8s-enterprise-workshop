@@ -85,6 +85,10 @@ Implement comprehensive cost optimization strategies for Kubernetes using FinOps
 
 ### Step 1: Install OpenCost
 
+> **What:** Install OpenCost.
+> **Why:** This creates cost visibility before you right-size workloads or automate shutdowns.
+
+
 ```bash
 # Add OpenCost Helm repository
 helm repo add opencost https://opencost.github.io/opencost-helm-chart
@@ -107,6 +111,10 @@ kubectl port-forward -n opencost service/opencost 9003:9003
 ```
 
 ### Step 2: Configure Cloud Provider Integration
+
+> **What:** Configure Cloud Provider Integration.
+> **Why:** This creates cost visibility before you right-size workloads or automate shutdowns.
+
 
 ```bash
 # For AWS
@@ -152,6 +160,10 @@ helm upgrade opencost opencost/opencost \
 ## Cost Visibility
 
 ### Step 3: Deploy Cost Dashboard
+
+> **What:** Deploy Cost Dashboard.
+> **Why:** This creates cost visibility before you right-size workloads or automate shutdowns.
+
 
 ```bash
 # Create Grafana dashboard
@@ -266,6 +278,10 @@ EOF
 
 ### Step 4: Cost Allocation and Showback
 
+> **What:** Cost Allocation and Showback.
+> **Why:** This creates cost visibility before you right-size workloads or automate shutdowns.
+
+
 ```bash
 # Query cost by team
 curl -G http://localhost:9003/allocation/compute \
@@ -356,6 +372,10 @@ EOF
 
 ### Step 5: Install Vertical Pod Autoscaler
 
+> **What:** Install Vertical Pod Autoscaler.
+> **Why:** This creates cost visibility before you right-size workloads or automate shutdowns.
+
+
 ```bash
 # Clone VPA repository
 git clone https://github.com/kubernetes/autoscaler.git
@@ -400,6 +420,10 @@ kubectl describe vpa my-app-vpa
 ```
 
 ### Step 6: Implement Cluster Autoscaler
+
+> **What:** Implement Cluster Autoscaler.
+> **Why:** This creates cost visibility before you right-size workloads or automate shutdowns.
+
 
 ```bash
 # For AWS (using cluster-autoscaler)
@@ -525,6 +549,10 @@ EOF
 
 ### Step 7: Schedule Non-Production Shutdown with kube-green
 
+> **What:** Schedule Non-Production Shutdown with kube-green.
+> **Why:** This creates cost visibility before you right-size workloads or automate shutdowns.
+
+
 ```bash
 # Install kube-green
 kubectl apply -f https://github.com/kube-green/kube-green/releases/latest/download/kube-green.yaml
@@ -574,6 +602,10 @@ kubectl annotate sleepinfo dev-sleep-schedule \
 
 ### Step 8: Spot Instance Integration
 
+> **What:** Spot Instance Integration.
+> **Why:** This creates cost visibility before you right-size workloads or automate shutdowns.
+
+
 ```bash
 # Label nodes for spot instances
 kubectl apply -f - <<EOF
@@ -620,6 +652,10 @@ EOF
 ## Monitor and Alert
 
 ### Step 9: Cost Alerts
+
+> **What:** Cost Alerts.
+> **Why:** This creates cost visibility before you right-size workloads or automate shutdowns.
+
 
 ```bash
 # Create Prometheus alerting rules

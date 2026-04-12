@@ -70,6 +70,10 @@ Deploy Falco to detect runtime security threats in Kubernetes clusters using run
 
 ### Step 1: Install Falco
 
+> **What:** Install Falco.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
+
 ```bash
 # Add Falco Helm repository
 helm repo add falcosecurity https://falcosecurity.github.io/charts
@@ -101,6 +105,10 @@ helm install falco falcosecurity/falco \
 
 ### Step 2: Verify Installation
 
+> **What:** Verify Installation.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
+
 ```bash
 # Check Falco pods
 kubectl get pods -n falco
@@ -123,6 +131,10 @@ Driver:
 ```
 
 ### Step 3: Test Default Rules
+
+> **What:** Test Default Rules.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
 
 Deploy a test pod that will trigger Falco alerts:
 
@@ -147,6 +159,10 @@ Notice A shell was spawned in a container with an attached terminal
 
 ### Step 4: Trigger More Default Rules
 
+> **What:** Trigger More Default Rules.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
+
 ```bash
 # Deploy privileged pod (will trigger alert)
 cat <<EOF | kubectl apply -f -
@@ -170,6 +186,10 @@ kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco --tail=30 | grep 
 
 ### Step 5: Test File Access Detection
 
+> **What:** Test File Access Detection.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
+
 ```bash
 # Create pod and access sensitive files
 kubectl run file-access-test --image=ubuntu:20.04 -n security-test -- sleep 3600
@@ -188,6 +208,10 @@ kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco --tail=50 | grep 
 ```
 
 ### Step 6: Create Custom Falco Rules
+
+> **What:** Create Custom Falco Rules.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
 
 Create ConfigMap with custom rules:
 
@@ -282,6 +306,10 @@ kubectl rollout status daemonset falco -n falco
 
 ### Step 7: Test Custom Rules
 
+> **What:** Test Custom Rules.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
+
 ```bash
 # Test: Package manager execution
 kubectl run pkg-test --image=ubuntu:20.04 -n security-test -- sleep 3600
@@ -297,6 +325,10 @@ kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco --tail=50 | grep 
 ```
 
 ### Step 8: Configure Rule Priorities
+
+> **What:** Configure Rule Priorities.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
 
 View and test different priority levels:
 
@@ -315,6 +347,10 @@ kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco | grep "Priority:
 
 ### Step 9: Enable JSON Output
 
+> **What:** Enable JSON Output.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
+
 ```bash
 # Update Falco to output JSON format
 helm upgrade falco falcosecurity/falco \
@@ -332,6 +368,10 @@ kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco --tail=10 | jq '.
 
 ### Step 10: Access Falcosidekick UI
 
+> **What:** Access Falcosidekick UI.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
+
 ```bash
 # Port-forward to Falcosidekick UI
 kubectl port-forward -n falco svc/falco-falcosidekick-ui 2802:2802 &
@@ -347,6 +387,10 @@ The UI shows:
 - Event details
 
 ### Step 11: Configure Slack Alerts (Optional)
+
+> **What:** Configure Slack Alerts (Optional).
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
 
 ```bash
 # If you have a Slack webhook URL
@@ -365,6 +409,10 @@ kubectl exec -n security-test shell-test -- bash
 ```
 
 ### Step 12: Macros and Lists
+
+> **What:** Macros and Lists.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
 
 Create reusable rule components:
 
@@ -412,6 +460,10 @@ EOF
 
 ### Step 13: Exception Handling
 
+> **What:** Exception Handling.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
+
 Add exceptions to rules to reduce false positives:
 
 ```bash
@@ -450,6 +502,10 @@ EOF
 
 ### Step 14: Analyze Falco Statistics
 
+> **What:** Analyze Falco Statistics.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
+
 ```bash
 # Get Falco metrics
 kubectl exec -n falco \
@@ -461,6 +517,10 @@ kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco --tail=100 | grep
 ```
 
 ### Step 15: Export and Analyze Events
+
+> **What:** Export and Analyze Events.
+> **Why:** This sets up runtime detection before you generate suspicious behavior and alert on it.
+
 
 ```bash
 # Export recent events

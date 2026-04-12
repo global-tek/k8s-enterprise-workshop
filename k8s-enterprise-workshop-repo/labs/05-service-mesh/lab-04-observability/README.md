@@ -84,6 +84,10 @@ Observability Pillars:
 
 #### Step 1: Install Observability Addons
 
+> **What:** Install Observability Addons.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
+
 ```bash
 # Install Prometheus
 kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.20/samples/addons/prometheus.yaml
@@ -112,6 +116,10 @@ kubectl get pods -n istio-system
 ```
 
 #### Step 2: Access Dashboards
+
+> **What:** Access Dashboards.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
 
 ```bash
 # Kiali (Service Graph)
@@ -142,6 +150,10 @@ kubectl port-forward -n istio-system svc/jaeger 16686:16686 &
 
 #### Step 3: Generate Traffic
 
+> **What:** Generate Traffic.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
+
 ```bash
 # Get gateway URL
 export INGRESS_HOST=$(kubectl get svc istio-ingressgateway -n istio-system -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
@@ -158,6 +170,10 @@ echo "Traffic generator PID: $TRAFFIC_PID"
 ```
 
 #### Step 4: Navigate Kiali
+
+> **What:** Navigate Kiali.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
 
 1. Open Kiali: http://localhost:20001
 2. Click **Graph** in left menu
@@ -179,6 +195,10 @@ echo "Traffic generator PID: $TRAFFIC_PID"
 
 #### Step 5: Analyze Service Health
 
+> **What:** Analyze Service Health.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
+
 1. Click **Applications** → **reviews**
 2. View **Inbound Metrics**:
    - Request volume
@@ -191,6 +211,10 @@ echo "Traffic generator PID: $TRAFFIC_PID"
 ### Part 3: Prometheus Metrics (20 minutes)
 
 #### Step 6: Query Istio Metrics
+
+> **What:** Query Istio Metrics.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
 
 ```bash
 # Open Prometheus UI
@@ -234,6 +258,10 @@ envoy_server_memory_allocated_bytes
 
 #### Step 7: Inspect Service Mesh Metrics
 
+> **What:** Inspect Service Mesh Metrics.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
+
 ```bash
 # View all available Istio metrics
 curl -s http://localhost:9090/api/v1/label/__name__/values | jq -r '.data[]' | grep istio
@@ -249,6 +277,10 @@ curl -s http://localhost:9090/api/v1/label/__name__/values | jq -r '.data[]' | g
 ### Part 4: Grafana Dashboards (20 minutes)
 
 #### Step 8: Explore Pre-built Dashboards
+
+> **What:** Explore Pre-built Dashboards.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
 
 ```bash
 # Open Grafana
@@ -287,6 +319,10 @@ Navigate to these dashboards:
 
 #### Step 9: Create Custom Dashboard
 
+> **What:** Create Custom Dashboard.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
+
 1. Click **+** → **Dashboard** → **Add new panel**
 2. Select **Prometheus** as data source
 3. Add query:
@@ -302,6 +338,10 @@ Add more panels for:
 - Request size distribution
 
 #### Step 10: Configure Alerts
+
+> **What:** Configure Alerts.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
 
 ```bash
 # Create PrometheusRule for alerting
@@ -357,6 +397,10 @@ EOF
 
 #### Step 11: Configure Tracing
 
+> **What:** Configure Tracing.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
+
 ```bash
 # Verify tracing configuration in Istio
 kubectl get configmap istio -n istio-system -o yaml | grep -A 10 tracing
@@ -366,6 +410,10 @@ kubectl get configmap istio -n istio-system -o yaml | grep -A 10 tracing
 ```
 
 #### Step 12: Generate Traced Requests
+
+> **What:** Generate Traced Requests.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
 
 ```bash
 # Make requests with custom headers for tracing
@@ -378,6 +426,10 @@ done
 ```
 
 #### Step 13: Explore Traces in Jaeger
+
+> **What:** Explore Traces in Jaeger.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
 
 ```bash
 # Open Jaeger UI
@@ -405,6 +457,10 @@ Click on a trace to see:
 - Bottlenecks
 
 #### Step 14: Trace a Slow Request
+
+> **What:** Trace a Slow Request.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
 
 ```bash
 # Inject 2s delay in ratings service
@@ -437,6 +493,10 @@ curl -s http://$GATEWAY_URL/productpage -H "x-request-id: slow-trace-$(uuidgen)"
 ```
 
 #### Step 15: Trace Error Propagation
+
+> **What:** Trace Error Propagation.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
 
 ```bash
 # Inject HTTP 500 error in ratings
@@ -472,6 +532,10 @@ curl -s http://$GATEWAY_URL/productpage -H "x-request-id: error-trace-$(uuidgen)
 ### Part 6: Access Logs (15 minutes)
 
 #### Step 16: Enable Access Logging
+
+> **What:** Enable Access Logging.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
 
 ```bash
 # Enable access logs for all proxies
@@ -513,6 +577,10 @@ kubectl rollout status deployment/istiod -n istio-system
 
 #### Step 17: View Access Logs
 
+> **What:** View Access Logs.
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
+
 ```bash
 # View logs from productpage pod
 kubectl logs -n bookinfo -l app=productpage -c istio-proxy --tail=20
@@ -525,6 +593,10 @@ kubectl logs -n bookinfo -l app=productpage -c istio-proxy --tail=10 | jq '.resp
 ```
 
 #### Step 18: Stream Logs to Loki (Optional)
+
+> **What:** Stream Logs to Loki (Optional).
+> **Why:** This adds mesh telemetry before you analyze topology, metrics, and traces.
+
 
 ```bash
 # If Loki deployed from Lab 04-02

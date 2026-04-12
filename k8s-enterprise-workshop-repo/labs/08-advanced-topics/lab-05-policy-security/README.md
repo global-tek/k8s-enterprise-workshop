@@ -85,6 +85,10 @@ Implement comprehensive security controls using Policy as Code with OPA Gatekeep
 
 ### Step 1: Install OPA Gatekeeper
 
+> **What:** Install OPA Gatekeeper.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
+
 ```bash
 # Install Gatekeeper
 kubectl apply -f https://raw.githubusercontent.com/open-policy-agent/gatekeeper/release-3.14/deploy/gatekeeper.yaml
@@ -99,6 +103,10 @@ kubectl get crd | grep gatekeeper
 ```
 
 ### Step 2: Install Kyverno
+
+> **What:** Install Kyverno.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
 
 ```bash
 # Add Kyverno Helm repository
@@ -116,6 +124,10 @@ kubectl get pods -n kyverno
 ```
 
 ### Step 3: Install Falco
+
+> **What:** Install Falco.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
 
 ```bash
 # Add Falco Helm repository
@@ -137,6 +149,10 @@ kubectl get pods -n falco
 ## OPA Gatekeeper Policies
 
 ### Step 4: Deny Privileged Containers
+
+> **What:** Deny Privileged Containers.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
 
 ```bash
 # Create ConstraintTemplate
@@ -215,6 +231,10 @@ kubectl run test-privileged \
 
 ### Step 5: Require Resource Limits
 
+> **What:** Require Resource Limits.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
+
 ```bash
 kubectl apply -f - <<EOF
 apiVersion: templates.gatekeeper.sh/v1
@@ -280,6 +300,10 @@ EOF
 
 ### Step 6: Allowed Container Registries
 
+> **What:** Allowed Container Registries.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
+
 ```bash
 kubectl apply -f - <<EOF
 apiVersion: templates.gatekeeper.sh/v1
@@ -344,6 +368,10 @@ EOF
 
 ### Step 7: Generate NetworkPolicies
 
+> **What:** Generate NetworkPolicies.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
+
 ```bash
 kubectl apply -f - <<EOF
 apiVersion: kyverno.io/v1
@@ -378,6 +406,10 @@ EOF
 ```
 
 ### Step 8: Mutate Pod Security
+
+> **What:** Mutate Pod Security.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
 
 ```bash
 kubectl apply -f - <<EOF
@@ -416,6 +448,10 @@ EOF
 ```
 
 ### Step 9: Validate Pod Security Standards
+
+> **What:** Validate Pod Security Standards.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
 
 ```bash
 kubectl apply -f - <<EOF
@@ -466,6 +502,10 @@ EOF
 ## Runtime Security with Falco
 
 ### Step 10: Configure Falco Rules
+
+> **What:** Configure Falco Rules.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
 
 ```bash
 # Custom Falco rules
@@ -546,6 +586,10 @@ helm upgrade falco falcosecurity/falco \
 ```
 
 ### Step 11: Configure Falcosidekick for Automated Response
+
+> **What:** Configure Falcosidekick for Automated Response.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
 
 ```bash
 # Deploy Falcosidekick with response capabilities
@@ -694,6 +738,10 @@ EOF
 
 ### Step 12: CIS Kubernetes Benchmark
 
+> **What:** CIS Kubernetes Benchmark.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
+
 ```bash
 # Apply CIS Benchmark policies with Kyverno
 kubectl apply -f https://raw.githubusercontent.com/kyverno/policies/main/pod-security/restricted/restricted.yaml
@@ -708,6 +756,10 @@ kubectl logs job/kube-bench
 ## Monitoring and Reporting
 
 ### Step 13: Policy Violation Dashboard
+
+> **What:** Policy Violation Dashboard.
+> **Why:** This builds the policy and runtime security layers before you enforce policy as code.
+
 
 ```bash
 # Create Grafana dashboard for policy violations

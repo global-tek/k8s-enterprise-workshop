@@ -61,6 +61,10 @@ Deploy KubeArmor to enforce runtime security policies using eBPF and LSM (Linux 
 
 ### Step 1: Check Kernel Compatibility
 
+> **What:** Check Kernel Compatibility.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
+
 ```bash
 # Check kernel version (need 4.15+)
 uname -r
@@ -76,6 +80,10 @@ kubectl run test-ebpf --image=busybox --rm -it --restart=Never -- sh -c "
 ```
 
 ### Step 2: Install KubeArmor
+
+> **What:** Install KubeArmor.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
 
 ```bash
 # Add KubeArmor Helm repository
@@ -108,6 +116,10 @@ Expected CRDs:
 
 ### Step 3: Install karmor CLI
 
+> **What:** Install karmor CLI.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
+
 ```bash
 # Download karmor CLI
 curl -sfL https://raw.githubusercontent.com/kubearmor/kubearmor-client/main/install.sh | sudo sh -s -- -b /usr/local/bin
@@ -120,6 +132,10 @@ karmor probe
 ```
 
 ### Step 4: Deploy Test Application
+
+> **What:** Deploy Test Application.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
 
 ```bash
 # Create namespace
@@ -181,6 +197,10 @@ kubectl wait --for=condition=ready pod -l app=ubuntu -n demo-app --timeout=120s
 
 ### Step 5: Test Baseline - No Policies
 
+> **What:** Test Baseline - No Policies.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
+
 Test what's allowed before applying policies:
 
 ```bash
@@ -203,6 +223,10 @@ kubectl exec -n demo-app $UBUNTU_POD -- curl https://api.github.com
 All commands should succeed (no policies yet).
 
 ### Step 6: Block Sensitive File Access
+
+> **What:** Block Sensitive File Access.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
 
 Create policy to block access to sensitive files:
 
@@ -252,6 +276,10 @@ kubectl exec -n demo-app $NGINX_POD -- cat /etc/nginx/nginx.conf
 
 ### Step 7: Monitor Security Events
 
+> **What:** Monitor Security Events.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
+
 Watch KubeArmor logs to see blocked actions:
 
 ```bash
@@ -265,6 +293,10 @@ kubectl logs -n kubearmor -l kubearmor-app=kubearmor -f | grep demo-app
 Try accessing blocked files and watch events appear!
 
 ### Step 8: Block Dangerous Process Execution
+
+> **What:** Block Dangerous Process Execution.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
 
 Prevent execution of package managers and shells:
 
@@ -310,6 +342,10 @@ kubectl exec -n demo-app $UBUNTU_POD -- pwd
 
 ### Step 9: Network Policy - Block Outbound Connections
 
+> **What:** Network Policy - Block Outbound Connections.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
+
 Restrict network access:
 
 ```bash
@@ -349,6 +385,10 @@ kubectl exec -n demo-app $UBUNTU_POD -- curl https://google.com
 
 ### Step 10: Audit Mode - Log Without Blocking
 
+> **What:** Audit Mode - Log Without Blocking.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
+
 Monitor without enforcing (useful for testing):
 
 ```bash
@@ -384,6 +424,10 @@ karmor log --namespace=demo-app --logFilter=all | grep Audit
 ```
 
 ### Step 11: Allow-List Policy (Default Deny)
+
+> **What:** Allow-List Policy (Default Deny).
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
 
 Create strict allow-list - only allow specific actions:
 
@@ -431,6 +475,10 @@ kubectl rollout status deployment nginx-app -n demo-app
 
 ### Step 12: Host-Level Policies
 
+> **What:** Host-Level Policies.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
+
 Protect the host system (node):
 
 ```bash
@@ -462,6 +510,10 @@ EOF
 
 ### Step 13: Export and Discover Policies
 
+> **What:** Export and Discover Policies.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
+
 KubeArmor can auto-discover required policies:
 
 ```bash
@@ -473,6 +525,10 @@ karmor recommend -n demo-app --labels app=nginx
 ```
 
 ### Step 14: View Policy Summary
+
+> **What:** View Policy Summary.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
 
 ```bash
 # List all policies
@@ -486,6 +542,10 @@ karmor summary policy -n demo-app
 ```
 
 ### Step 15: Export Logs for Analysis
+
+> **What:** Export Logs for Analysis.
+> **Why:** This establishes runtime enforcement before you test file, process, and network restrictions.
+
 
 ```bash
 # Export logs to file

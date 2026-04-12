@@ -52,6 +52,10 @@ Deploy MetalLB to provide LoadBalancer-type Services in bare-metal and on-premis
 
 ### Step 1: Verify Current State
 
+> **What:** Verify Current State.
+> **Why:** This adds LoadBalancer support on bare metal so Services can receive stable external IPs.
+
+
 Check if you already have LoadBalancer support:
 
 ```bash
@@ -69,11 +73,19 @@ kubectl delete deployment test-lb
 
 ### Step 2: Prepare MetalLB Namespace
 
+> **What:** Prepare MetalLB Namespace.
+> **Why:** This adds LoadBalancer support on bare metal so Services can receive stable external IPs.
+
+
 ```bash
 kubectl get namespace metallb-system || kubectl create namespace metallb-system
 ```
 
 ### Step 3: Install MetalLB
+
+> **What:** Install MetalLB.
+> **Why:** This adds LoadBalancer support on bare metal so Services can receive stable external IPs.
+
 
 Using manifest:
 
@@ -100,6 +112,10 @@ Expected pods:
 - speaker (DaemonSet - 1 per node)
 
 ### Step 4: Configure IP Address Pool
+
+> **What:** Configure IP Address Pool.
+> **Why:** This adds LoadBalancer support on bare metal so Services can receive stable external IPs.
+
 
 Determine your network subnet (for KinD, use Docker network):
 
@@ -131,6 +147,10 @@ EOF
 
 ### Step 5: Configure L2 Advertisement
 
+> **What:** Configure L2 Advertisement.
+> **Why:** This adds LoadBalancer support on bare metal so Services can receive stable external IPs.
+
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: metallb.io/v1beta1
@@ -152,6 +172,10 @@ kubectl describe ipaddresspool workshop-pool -n metallb-system
 ```
 
 ### Step 6: Deploy Test Applications
+
+> **What:** Deploy Test Applications.
+> **Why:** This adds LoadBalancer support on bare metal so Services can receive stable external IPs.
+
 
 Create test namespace and applications:
 
@@ -238,6 +262,10 @@ EOF
 
 ### Step 7: Verify LoadBalancer IP Assignment
 
+> **What:** Verify LoadBalancer IP Assignment.
+> **Why:** This adds LoadBalancer support on bare metal so Services can receive stable external IPs.
+
+
 ```bash
 kubectl get svc -n loadbalancer-test -w
 ```
@@ -251,6 +279,10 @@ api-loadbalancer   LoadBalancer   10.96.234.56    172.18.255.201   8080:31456/TC
 ```
 
 ### Step 8: Test External Access
+
+> **What:** Test External Access.
+> **Why:** This adds LoadBalancer support on bare metal so Services can receive stable external IPs.
+
 
 ```bash
 # Get Load Balancer IPs
@@ -269,6 +301,10 @@ curl http://$API_LB:8080
 
 ### Step 9: Test Load Distribution
 
+> **What:** Test Load Distribution.
+> **Why:** This adds LoadBalancer support on bare metal so Services can receive stable external IPs.
+
+
 ```bash
 # Multiple requests should hit different pods
 for i in {1..10}; do
@@ -279,6 +315,10 @@ done
 You should see different pod IPs serving requests!
 
 ### Step 10: Test High Availability
+
+> **What:** Test High Availability.
+> **Why:** This adds LoadBalancer support on bare metal so Services can receive stable external IPs.
+
 
 **Check which node is announcing the IP:**
 
@@ -302,6 +342,10 @@ while true; do curl -s http://$WEB_LB | head -1; sleep 1; done
 Another speaker pod will take over the ARP announcement!
 
 ### Step 11: Specific IP Address Assignment
+
+> **What:** Specific IP Address Assignment.
+> **Why:** This adds LoadBalancer support on bare metal so Services can receive stable external IPs.
+
 
 Request a specific IP from the pool:
 
@@ -330,6 +374,10 @@ kubectl get svc fixed-ip-service -n loadbalancer-test
 ```
 
 ### Step 12: IP Sharing (Advanced)
+
+> **What:** IP Sharing (Advanced).
+> **Why:** This adds LoadBalancer support on bare metal so Services can receive stable external IPs.
+
 
 Multiple services can share the same IP with different ports:
 

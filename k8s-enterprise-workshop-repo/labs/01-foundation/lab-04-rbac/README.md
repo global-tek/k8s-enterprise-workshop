@@ -49,6 +49,10 @@ Implement Role-Based Access Control (RBAC) to secure cluster access with least p
 
 ### Step 1: Create Test Namespace
 
+> **What:** Create Test Namespace.
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
+
 ```bash
 # Create namespace for RBAC demo
 kubectl create namespace rbac-demo
@@ -58,6 +62,10 @@ kubectl create namespace rbac-test
 ```
 
 ### Step 2: Create ServiceAccount
+
+> **What:** Create ServiceAccount.
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
 
 ServiceAccounts provide identities for pods.
 
@@ -88,6 +96,10 @@ kubectl get secrets -n rbac-demo
 ```
 
 ### Step 3: Create Role (Namespace-Scoped)
+
+> **What:** Create Role (Namespace-Scoped).
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
 
 Roles grant permissions within a specific namespace.
 
@@ -137,6 +149,10 @@ kubectl describe role pod-reader -n rbac-demo
 
 ### Step 4: Create RoleBinding
 
+> **What:** Create RoleBinding.
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
+
 RoleBindings bind Roles to subjects (users, groups, or service accounts).
 
 ```yaml
@@ -183,6 +199,10 @@ kubectl describe rolebinding read-pods-binding -n rbac-demo
 ```
 
 ### Step 5: Create ClusterRole (Cluster-Wide)
+
+> **What:** Create ClusterRole (Cluster-Wide).
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
 
 ClusterRoles grant permissions across all namespaces.
 
@@ -232,6 +252,10 @@ kubectl get clusterroles | grep -E '(node-reader|namespace-admin|admin|edit|view
 
 ### Step 6: Create ClusterRoleBinding
 
+> **What:** Create ClusterRoleBinding.
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
+
 ClusterRoleBindings bind ClusterRoles to subjects cluster-wide.
 
 ```yaml
@@ -259,6 +283,10 @@ kubectl describe clusterrolebinding read-nodes-global
 ```
 
 ### Step 7: Test Permissions with kubectl auth
+
+> **What:** Test Permissions with kubectl auth.
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
 
 ```bash
 # Check if service account can list pods in rbac-demo namespace
@@ -292,6 +320,10 @@ kubectl auth can-i list nodes \
 ```
 
 ### Step 8: Create User Certificate (Simulated User)
+
+> **What:** Create User Certificate (Simulated User).
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
 
 Create a user named "developer" with certificate-based auth.
 
@@ -336,6 +368,10 @@ kubectl config set-context developer-context \
 
 ### Step 9: Grant Permissions to Developer User
 
+> **What:** Grant Permissions to Developer User.
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
+
 ```yaml
 # rolebinding-developer.yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -365,6 +401,10 @@ kubectl auth can-i delete namespaces --as=developer
 ```
 
 ### Step 10: Use ServiceAccount in Pod
+
+> **What:** Use ServiceAccount in Pod.
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
 
 Deploy a pod that uses the ServiceAccount.
 
@@ -406,6 +446,10 @@ exit
 ```
 
 ### Step 11: Aggregate ClusterRoles
+
+> **What:** Aggregate ClusterRoles.
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
 
 Create ClusterRoles that aggregate permissions.
 
@@ -453,6 +497,10 @@ kubectl describe clusterrole monitoring-aggregated
 
 ### Step 12: Audit RBAC Configuration
 
+> **What:** Audit RBAC Configuration.
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
+
 ```bash
 # List all service accounts
 kubectl get sa --all-namespaces
@@ -481,6 +529,10 @@ kubectl get rolebindings,clusterrolebindings \
 ```
 
 ### Step 13: Create Custom Namespace Admin
+
+> **What:** Create Custom Namespace Admin.
+> **Why:** This creates the identities and bindings needed to test least-privilege access patterns safely.
+
 
 Create a user that can admin a specific namespace only.
 

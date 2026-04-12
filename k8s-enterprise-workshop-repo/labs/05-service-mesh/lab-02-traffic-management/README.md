@@ -75,6 +75,10 @@ Master Istio's traffic management capabilities including intelligent routing, ca
 
 #### Step 1: Create Bookinfo Namespace with Sidecar Injection
 
+> **What:** Create Bookinfo Namespace with Sidecar Injection.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
+
 ```bash
 # Create namespace
 kubectl create namespace bookinfo
@@ -87,6 +91,10 @@ kubectl get namespace bookinfo --show-labels
 ```
 
 #### Step 2: Deploy Bookinfo Application
+
+> **What:** Deploy Bookinfo Application.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
 
 ```bash
 # Deploy all services
@@ -101,6 +109,10 @@ kubectl get pods -n bookinfo
 
 #### Step 3: Verify Application
 
+> **What:** Verify Application.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
+
 ```bash
 # Check services
 kubectl get svc -n bookinfo
@@ -113,6 +125,10 @@ kubectl exec -n bookinfo deployment/ratings-v1 -c ratings -- \
 ```
 
 #### Step 4: Create Ingress Gateway
+
+> **What:** Create Ingress Gateway.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
 
 ```bash
 cat <<EOF | kubectl apply -n bookinfo -f -
@@ -162,6 +178,10 @@ EOF
 
 #### Step 5: Access Application
 
+> **What:** Access Application.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
+
 ```bash
 # Get ingress gateway external IP
 export INGRESS_HOST=$(kubectl get svc istio-ingressgateway -n istio-system -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
@@ -178,6 +198,10 @@ curl -s http://$GATEWAY_URL/productpage | grep -o "<title>.*</title>"
 ### Part 2: Traffic Routing Basics (20 minutes)
 
 #### Step 6: Create Default Routing (All to v1)
+
+> **What:** Create Default Routing (All to v1).
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
 
 ```bash
 cat <<EOF | kubectl apply -n bookinfo -f -
@@ -215,6 +239,10 @@ EOF
 
 #### Step 7: Verify All Traffic Goes to v1
 
+> **What:** Verify All Traffic Goes to v1.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
+
 ```bash
 # Refresh productpage multiple times - should see no stars (v1)
 for i in {1..10}; do
@@ -223,6 +251,10 @@ done
 ```
 
 #### Step 8: Route Based on User Identity (A/B Testing)
+
+> **What:** Route Based on User Identity (A/B Testing).
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
 
 ```bash
 cat <<EOF | kubectl apply -n bookinfo -f -
@@ -253,6 +285,10 @@ EOF
 
 #### Step 9: Test User-Based Routing
 
+> **What:** Test User-Based Routing.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
+
 ```bash
 # Login as jason - should see black stars (v2)
 curl -s -c cookies.txt http://$GATEWAY_URL/login -d "username=jason&passwd=jason"
@@ -265,6 +301,10 @@ curl -s http://$GATEWAY_URL/productpage | grep -c "glyphicon-star" || echo "No s
 ### Part 3: Canary Deployments with Weight-Based Routing (20 minutes)
 
 #### Step 10: 90/10 Canary Split
+
+> **What:** 90/10 Canary Split.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
 
 ```bash
 cat <<EOF | kubectl apply -n bookinfo -f -
@@ -290,6 +330,10 @@ EOF
 
 #### Step 11: Verify Traffic Distribution
 
+> **What:** Verify Traffic Distribution.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
+
 ```bash
 # Send 100 requests and count versions
 for i in {1..100}; do
@@ -301,6 +345,10 @@ done | sort | uniq -c
 ```
 
 #### Step 12: Gradual Rollout (50/50, then 100% v3)
+
+> **What:** Gradual Rollout (50/50, then 100% v3).
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
 
 ```bash
 # 50/50 split
@@ -330,6 +378,10 @@ kubectl patch -n bookinfo virtualservice reviews --type merge -p '{
 ### Part 4: Advanced Traffic Management (20 minutes)
 
 #### Step 13: URI-Based Routing
+
+> **What:** URI-Based Routing.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
 
 ```bash
 cat <<EOF | kubectl apply -n bookinfo -f -
@@ -362,6 +414,10 @@ EOF
 
 #### Step 14: Traffic Mirroring (Shadow Testing)
 
+> **What:** Traffic Mirroring (Shadow Testing).
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
+
 ```bash
 cat <<EOF | kubectl apply -n bookinfo -f -
 apiVersion: networking.istio.io/v1beta1
@@ -387,6 +443,10 @@ EOF
 
 #### Step 15: Verify Mirroring
 
+> **What:** Verify Mirroring.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
+
 ```bash
 # Send request - goes to v1, mirrored to v3
 curl -s http://$GATEWAY_URL/productpage > /dev/null
@@ -401,6 +461,10 @@ kubectl logs -n bookinfo -l app=reviews,version=v3 -c reviews --tail=5
 ### Part 5: Timeouts and Retries (15 minutes)
 
 #### Step 16: Configure Request Timeout
+
+> **What:** Configure Request Timeout.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
 
 ```bash
 cat <<EOF | kubectl apply -n bookinfo -f -
@@ -447,6 +511,10 @@ EOF
 
 #### Step 17: Inject Delay to Trigger Timeout
 
+> **What:** Inject Delay to Trigger Timeout.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
+
 ```bash
 # Add 2s delay to ratings service
 cat <<EOF | kubectl apply -n bookinfo -f -
@@ -475,6 +543,10 @@ curl -s http://$GATEWAY_URL/productpage | grep "Sorry, product reviews are curre
 
 #### Step 18: Configure Retries
 
+> **What:** Configure Retries.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
+
 ```bash
 cat <<EOF | kubectl apply -n bookinfo -f -
 apiVersion: networking.istio.io/v1beta1
@@ -499,6 +571,10 @@ EOF
 ### Part 6: Circuit Breakers and Connection Pools (20 minutes)
 
 #### Step 19: Configure Circuit Breaker
+
+> **What:** Configure Circuit Breaker.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
 
 ```bash
 cat <<EOF | kubectl apply -n bookinfo -f -
@@ -537,6 +613,10 @@ EOF
 
 #### Step 20: Test Circuit Breaker with Load
 
+> **What:** Test Circuit Breaker with Load.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
+
 ```bash
 # Deploy load testing client
 kubectl apply -n bookinfo -f - <<EOF
@@ -570,6 +650,10 @@ kubectl exec -it $(kubectl get pod -n istio-system -l app=istiod -o jsonpath='{.
 ```
 
 #### Step 21: Remove Fault Injection
+
+> **What:** Remove Fault Injection.
+> **Why:** This creates routing rules and subsets before you split, mirror, or gate service traffic.
+
 
 ```bash
 # Clean up delays

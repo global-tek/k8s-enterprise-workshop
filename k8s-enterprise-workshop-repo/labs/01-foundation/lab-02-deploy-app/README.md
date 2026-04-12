@@ -49,6 +49,10 @@ Deploy a complete application stack with ConfigMaps, Secrets, Services, and Hori
 
 ### Step 1: Create Namespace
 
+> **What:** Create Namespace.
+> **Why:** This builds the application stack that later exercises will configure with ConfigMaps, Secrets, Services, and autoscaling.
+
+
 ```bash
 # Create namespace
 kubectl create namespace my-app
@@ -62,6 +66,10 @@ kubectl config view --minify | grep namespace:
 ```
 
 ### Step 2: Create ConfigMap
+
+> **What:** Create ConfigMap.
+> **Why:** This builds the application stack that later exercises will configure with ConfigMaps, Secrets, Services, and autoscaling.
+
 
 ConfigMaps store non-sensitive configuration data.
 
@@ -104,6 +112,10 @@ kubectl describe configmap app-config -n my-app
 ```
 
 ### Step 3: Create Secret
+
+> **What:** Create Secret.
+> **Why:** This builds the application stack that later exercises will configure with ConfigMaps, Secrets, Services, and autoscaling.
+
 
 Secrets store sensitive data like passwords and API keys.
 
@@ -149,6 +161,10 @@ kubectl get secret app-secrets -n my-app -o jsonpath='{.data.DATABASE_PASSWORD}'
 ```
 
 ### Step 4: Create Deployment
+
+> **What:** Create Deployment.
+> **Why:** This builds the application stack that later exercises will configure with ConfigMaps, Secrets, Services, and autoscaling.
+
 
 Create a deployment that uses the ConfigMap and Secret.
 
@@ -262,6 +278,10 @@ kubectl get pods -n my-app -o wide
 
 ### Step 5: Verify Configuration
 
+> **What:** Verify Configuration.
+> **Why:** This builds the application stack that later exercises will configure with ConfigMaps, Secrets, Services, and autoscaling.
+
+
 ```bash
 # Check environment variables in pod
 POD=$(kubectl get pod -n my-app -l app=my-app -o jsonpath='{.items[0].metadata.name}')
@@ -275,6 +295,10 @@ kubectl exec -n my-app $POD -- wget -O- http://localhost:80/
 ```
 
 ### Step 6: Create Service
+
+> **What:** Create Service.
+> **Why:** This builds the application stack that later exercises will configure with ConfigMaps, Secrets, Services, and autoscaling.
+
 
 Expose the application internally.
 
@@ -312,6 +336,10 @@ kubectl get endpoints my-app -n my-app
 
 ### Step 7: Test Service Connectivity
 
+> **What:** Test Service Connectivity.
+> **Why:** This builds the application stack that later exercises will configure with ConfigMaps, Secrets, Services, and autoscaling.
+
+
 ```bash
 # Test from within cluster
 kubectl run test-pod --rm -it --image=busybox --namespace=my-app -- sh
@@ -327,6 +355,10 @@ exit
 ```
 
 ### Step 8: Configure Horizontal Pod Autoscaler
+
+> **What:** Configure Horizontal Pod Autoscaler.
+> **Why:** This builds the application stack that later exercises will configure with ConfigMaps, Secrets, Services, and autoscaling.
+
 
 HPA automatically scales pods based on CPU/memory usage.
 
@@ -409,6 +441,10 @@ kubectl get hpa my-app-hpa -n my-app --watch
 
 ### Step 9: Test Autoscaling
 
+> **What:** Test Autoscaling.
+> **Why:** This builds the application stack that later exercises will configure with ConfigMaps, Secrets, Services, and autoscaling.
+
+
 **Generate load to trigger scaling:**
 ```bash
 # Create multiple load generators for sufficient CPU load
@@ -456,6 +492,10 @@ kubectl get hpa my-app-hpa -n my-app --watch
 - Example: Pod using 50m CPU with 100m request = 50% utilization
 
 ### Step 10: Update Application Configuration
+
+> **What:** Update Application Configuration.
+> **Why:** This builds the application stack that later exercises will configure with ConfigMaps, Secrets, Services, and autoscaling.
+
 
 **Update ConfigMap:**
 ```bash

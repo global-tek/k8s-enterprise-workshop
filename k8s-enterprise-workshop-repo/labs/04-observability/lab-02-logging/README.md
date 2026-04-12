@@ -72,6 +72,10 @@ Deploy a centralized logging solution to collect, store, and analyze logs from a
 
 ### Step 1: Install OpenSearch
 
+> **What:** Install OpenSearch.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
+
 ```bash
 # Add OpenSearch Helm repository
 helm repo add opensearch https://opensearch-project.github.io/helm-charts/
@@ -101,6 +105,10 @@ kubectl wait --for=condition=ready pod \
 
 ### Step 2: Install OpenSearch Dashboards
 
+> **What:** Install OpenSearch Dashboards.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
+
 ```bash
 # Install Dashboards (UI)
 helm install opensearch-dashboards opensearch/opensearch-dashboards \
@@ -117,6 +125,10 @@ kubectl wait --for=condition=ready pod \
 
 ### Step 3: Access OpenSearch Dashboards
 
+> **What:** Access OpenSearch Dashboards.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
+
 ```bash
 # Port-forward to Dashboards
 kubectl port-forward -n logging svc/opensearch-dashboards 5601:5601 &
@@ -128,6 +140,10 @@ echo "Password: admin"
 ```
 
 ### Step 4: Install Fluent Bit
+
+> **What:** Install Fluent Bit.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
 
 ```bash
 # Add Fluent Helm repository
@@ -177,6 +193,10 @@ kubectl get pods -n logging -l app.kubernetes.io/name=fluent-bit
 ```
 
 ### Step 5: Deploy Sample Application with Logging
+
+> **What:** Deploy Sample Application with Logging.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
 
 ```bash
 # Create demo namespace
@@ -250,6 +270,10 @@ kubectl wait --for=condition=ready pod -l app=frontend -n app-demo --timeout=120
 
 ### Step 6: Configure Index Pattern in OpenSearch Dashboards
 
+> **What:** Configure Index Pattern in OpenSearch Dashboards.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
+
 1. Open http://localhost:5601
 2. Login with admin/admin
 3. Go to **Management** > **Stack Management** > **Index Patterns**
@@ -260,6 +284,10 @@ kubectl wait --for=condition=ready pod -l app=frontend -n app-demo --timeout=120
 8. Click **Create index pattern**
 
 ### Step 7: Explore Logs in Discover
+
+> **What:** Explore Logs in Discover.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
 
 1. Go to **Discover** (left sidebar)
 2. Select `kubernetes-*` index pattern
@@ -276,6 +304,10 @@ kubernetes.pod_name: backend-*
 
 ### Step 8: Create Visualizations
 
+> **What:** Create Visualizations.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
+
 Create visualization for error rate:
 
 1. Go to **Visualize** > **Create visualization**
@@ -289,6 +321,10 @@ Create visualization for error rate:
 
 ### Step 9: Build Dashboard
 
+> **What:** Build Dashboard.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
+
 1. Go to **Dashboard** > **Create dashboard**
 2. Click **Add** > Select visualizations:
    - Log Levels Over Time
@@ -298,6 +334,10 @@ Create visualization for error rate:
 4. Save dashboard as "Kubernetes Logs Overview"
 
 ### Step 10: Set Up Index Lifecycle Management
+
+> **What:** Set Up Index Lifecycle Management.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
 
 ```bash
 # Create ILM policy via API
@@ -368,6 +408,10 @@ kubectl exec -n logging opensearch-cluster-master-0 -- curl -X PUT \
 
 ### Step 11: Create Log-Based Alert
 
+> **What:** Create Log-Based Alert.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
+
 1. In OpenSearch Dashboards, go to **Alerting** > **Monitors**
 2. Click **Create monitor**
 3. Configure:
@@ -392,6 +436,10 @@ kubectl exec -n logging opensearch-cluster-master-0 -- curl -X PUT \
 5. Save monitor
 
 ### Step 12: Query Logs Programmatically
+
+> **What:** Query Logs Programmatically.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
 
 ```bash
 # Query via OpenSearch API
@@ -427,6 +475,10 @@ kubectl exec -n logging opensearch-cluster-master-0 -- curl -X GET \
 
 ### Step 13: Install Loki Stack
 
+> **What:** Install Loki Stack.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
+
 ```bash
 # Add Grafana Helm repository
 helm repo add grafana https://grafana.github.io/helm-charts
@@ -453,6 +505,10 @@ kubectl wait --for=condition=ready pod \
 
 ### Step 14: Access Loki via Grafana
 
+> **What:** Access Loki via Grafana.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
+
 ```bash
 # Port-forward to Grafana
 kubectl port-forward -n logging svc/loki-grafana 3000:80 &
@@ -463,6 +519,10 @@ echo "Password: admin123"
 ```
 
 ### Step 15: Query Logs with LogQL
+
+> **What:** Query Logs with LogQL.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
 
 In Grafana > Explore > Select Loki datasource:
 
@@ -488,6 +548,10 @@ rate({namespace="app-demo"}[5m])
 
 ### Step 16: Create Loki Dashboard
 
+> **What:** Create Loki Dashboard.
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
+
 1. In Grafana, create new dashboard
 2. Add panel with **Loki** datasource
 3. Query: `{namespace="app-demo"} |= "error"`
@@ -497,6 +561,10 @@ rate({namespace="app-demo"}[5m])
    - Error rate: `sum(count_over_time({namespace="app-demo"} |= "error" [1m]))`
 
 ### Step 17: Configure Log Retention (Loki)
+
+> **What:** Configure Log Retention (Loki).
+> **Why:** This centralizes application logs before you inspect and search them at scale.
+
 
 ```bash
 # Update Loki config for retention
