@@ -228,6 +228,9 @@ kubectl get nodes -w
 
 #### Test 2: Workload Distribution
 
+> **What:** Use pod anti-affinity to tell the scheduler not to place matching `distributed-app` pods on the same node.
+> **Why:** Spreading replicas across nodes improves availability and reduces the blast radius of a single node failure.
+
 ```bash
 # Check pod distribution across workers
 kubectl get pods -o wide
@@ -271,6 +274,7 @@ spec:
 EOF
 
 # Verify pods are on different nodes
+# With `topologyKey: kubernetes.io/hostname`, each replica should land on a different worker when possible.
 kubectl get pods -l app=distributed-app -o wide
 ```
 
