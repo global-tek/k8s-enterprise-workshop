@@ -11,6 +11,7 @@ Deploy a production-like, highly available Kubernetes cluster using KinD with mu
 - kubectl installed
 - KinD installed
 - 8GB RAM available
+- Linux host tuned for KinD multi-node clusters (inotify limits)
 - Basic understanding of Kubernetes architecture
 
 ## Learning Outcomes
@@ -49,70 +50,30 @@ Deploy a production-like, highly available Kubernetes cluster using KinD with mu
 
 ### Step 1: Create the Cluster Configuration
 
-Create a file named `ha-cluster-config.yaml`:
+Create a file named `ha-cluster-config-full.yaml`:
 
 ```yaml
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 name: enterprise-ha
 nodes:
-# Control plane nodes (stacked etcd)
+# Control plane 1 (handles the HostPath mount for audit logs)
 - role: control-plane
-  kubeadmConfigPatches:
-  - |
-    kind: ClusterConfiguration
-    etcd:
-      local:
-        dataDir: /var/lib/etcd
-        extraArgs:
-          quota-backend-bytes: "8589934592"  # 8GB
-          auto-compaction-retention: "8"
-          heartbeat-interval: "200"  # Increase for stability (default: 100ms)
-          election-timeout: "2000"   # Increase for slow environments (default: 1000ms)
-    apiServer:
-      extraArgs:
-        enable-admission-plugins: NodeRestriction,LimitRanger,ResourceQuota
-        audit-log-path: /var/log/kubernetes/audit.log
-        audit-log-maxage: "30"
-        audit-log-maxbackup: "10"
-        audit-log-maxsize: "100"
   extraMounts:
   - hostPath: /tmp/kind-audit
     containerPath: /var/log/kubernetes
-    
+
+# Control planes 2 & 3 (No node-specific patches needed, they inherit the global ones)
 - role: control-plane
-  kubeadmConfigPatches:
-  - |
-    kind: ClusterConfiguration
-    etcd:
-      local:
-        extraArgs:
-          quota-backend-bytes: "8589934592"
-          auto-compaction-retention: "8"
-          heartbeat-interval: "200"
-          election-timeout: "2000"
-          
 - role: control-plane
-  kubeadmConfigPatches:
-  - |
-    kind: ClusterConfiguration
-    etcd:
-      local:
-        extraArgs:
-          quota-backend-bytes: "8589934592"
-          auto-compaction-retention: "8"
-          heartbeat-interval: "200"
-          election-timeout: "2000"
 
 # Worker nodes
 - role: worker
   labels:
     workload-type: general
-    
 - role: worker
   labels:
     workload-type: general
-    
 - role: worker
   labels:
     workload-type: general
@@ -121,15 +82,29 @@ networking:
   podSubnet: "10.244.0.0/16"
   serviceSubnet: "10.96.0.0/12"
   disableDefaultCNI: false
-  
+
+# Global Kubeadm Patches applied to the cluster
 kubeadmConfigPatches:
 - |
   kind: ClusterConfiguration
+  etcd:
+    local:
+      dataDir: /var/lib/etcd
+      extraArgs:
+        quota-backend-bytes: "8589934592"  # 8GB
+        auto-compaction-retention: "8"
+  apiServer:
+    extraArgs:
+      enable-admission-plugins: NodeRestriction,LimitRanger,ResourceQuota
+      audit-log-path: /var/log/kubernetes/audit.log
+      audit-log-maxage: "30"
+      audit-log-maxbackup: "10"
+      audit-log-maxsize: "100"
   controllerManager:
     extraArgs:
       node-monitor-period: "2s"
       node-monitor-grace-period: "16s"
-      pod-eviction-timeout: "30s"
+      # pod-eviction-timeout: "30s"
 ```
 
 **Configuration Explained**:
@@ -143,9 +118,28 @@ kubeadmConfigPatches:
 
 ### Step 2: Create the Cluster
 
+Before creating the cluster, verify host limits (Linux):
+
+```bash
+# Recommended minimums for 6-node KinD clusters
+cat /proc/sys/fs/inotify/max_user_instances
+cat /proc/sys/fs/inotify/max_user_watches
+
+# If max_user_instances is below 1024, apply once:
+sudo tee /etc/sysctl.d/99-kind-inotify.conf >/dev/null <<'EOF'
+fs.inotify.max_user_instances=1024
+fs.inotify.max_user_watches=524288
+EOF
+sudo sysctl --system
+```
+
+Expected minimum values:
+- `fs.inotify.max_user_instances >= 1024`
+- `fs.inotify.max_user_watches >= 524288`
+
 ```bash
 # Create the HA cluster
-kind create cluster --config ha-cluster-config.yaml
+kind create cluster --config ha-cluster-config-full.yaml
 
 # Verify cluster creation
 kubectl cluster-info --context kind-enterprise-ha
@@ -368,6 +362,41 @@ kubectl delete deployment nginx distributed-app
 ```
 
 ## Troubleshooting
+
+### Issue: Only control-plane nodes appear (workers missing)
+Symptom:
+- `kind create cluster` reports successful worker join
+- `kubectl get nodes` shows only 3 control-plane nodes
+
+Likely cause:
+- Worker kubelets fail to start due to low inotify/file descriptor watcher limits.
+
+Diagnosis:
+```bash
+# Confirm worker containers exist
+kind get nodes --name enterprise-ha
+
+# Check kubelet errors on a worker
+docker exec enterprise-ha-worker journalctl -u kubelet -n 120 | grep -Ei 'too many open files|inotify|cAdvisor'
+
+# Check host limits
+cat /proc/sys/fs/inotify/max_user_instances
+cat /proc/sys/fs/inotify/max_user_watches
+```
+
+Fix:
+```bash
+sudo tee /etc/sysctl.d/99-kind-inotify.conf >/dev/null <<'EOF'
+fs.inotify.max_user_instances=1024
+fs.inotify.max_user_watches=524288
+EOF
+sudo sysctl --system
+
+# Recreate cluster after applying limits
+kind delete cluster --name enterprise-ha
+kind create cluster --config ha-cluster-config-full.yaml
+kubectl get nodes -o wide
+```
 
 ### Issue: Nodes not reaching Ready state
 ```bash
